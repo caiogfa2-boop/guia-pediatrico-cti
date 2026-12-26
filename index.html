@@ -1,93 +1,1585 @@
-[
-  {
-    "id": "ex-ceftriaxona",
-    "name": "Ceftriaxona (Exemplo - revisar)",
-    "category": "Antibióticos",
-    "presentation": "Frasco-ampola 500 mg e 1 g (pó para solução injetável)",
-    "reconstitution": "EV: Reconstituir 1 g em 10 mL de AD (100 mg/mL). Diluir em SF 0,9% ou SG 5% (50 a 100 mL) para infusão em 30 min.\nIM: Reconstituir 1 g em 3,5 mL de lidocaína 1% (uso exclusivo IM profundo).",
-    "maxConcEV": "40 mg/mL (infusão EV intermitente)",
-    "doses": {
-      "vo": "",
-      "ev": "50 a 100 mg/kg/dia, divididos 1x/dia ou 12/12h (máx. 4 g/dia em infecções graves)",
-      "im": "50 mg/kg/dose única ou 1x/dia (máx. 1 g por sítio de aplicação)",
-      "sc": ""
-    },
-    "indications": [
-      {
-        "indication": "Meningite / Sepse grave",
-        "route": "EV",
-        "dose": "100 mg/kg/dia (12/12h) — máx. 4 g/dia"
-      },
-      {
-        "indication": "Infecção Urinária (ITU) febril",
-        "route": "EV/IM",
-        "dose": "50 a 75 mg/kg/dia (1x/dia) — máx. 2 g/dia"
-      },
-      {
-        "indication": "Otite Média Aguda (refratária)",
-        "route": "IM",
-        "dose": "50 mg/kg/dose (1x/dia por 1-3 dias)"
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f4c5c" />
+  <title>Guia Pediátrico CTI — Consulta Rápida</title>
+  <style>
+    :root {
+      /* Paleta clínica de alto contraste (Azul-Petróleo / Slate) */
+      --primary: #0f4c5c;
+      --primary-hover: #0b3a47;
+      --primary-light: #e6f2f5;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      /* Cores semânticas / alertas */
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      /* Badges de Vias */
+      --vo-bg: #e0f2fe; --vo-tx: #0369a1;
+      --ev-bg: #fee2e2; --ev-tx: #b91c1c;
+      --im-bg: #fef3c7; --im-tx: #92400e;
+      --sc-bg: #f3e8ff; --sc-tx: #6b21a8;
+
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Barra Superior Fixa */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      color: #d1fae5;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary-top {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-primary-top:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-ghost-top {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-ghost-top:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Container Principal */
+    main.container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* Aviso Clínico */
+    .clinical-notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    /* Barra de Busca */
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 40px 13px 42px;
+      font-size: 0.96rem;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg);
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    /* Chips de Categorias */
+    .categories-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      flex-shrink: 0;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cat-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    /* Grade / Lista de Medicamentos */
+    .med-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .med-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-    ],
-    "notes": "NÃO administrar simultaneamente com soluções contendo cálcio (ex.: Ringer Lactato) no mesmo acesso pelo risco de precipitação fatal. Evitar em neonatos com hiperbilirrubinemia."
-  },
-  {
-    "id": "ex-amoxicilina",
-    "name": "Amoxicilina (Exemplo - revisar)",
-    "category": "Antibióticos",
-    "presentation": "Suspensão oral 250 mg/5 mL (50 mg/mL) e 400 mg/5 mL; Cápsula 500 mg",
-    "reconstitution": "Adicionar água filtrada até a marca do frasco, agitar vigorosamente até homogeneizar. Conservar em geladeira ou temperatura ambiente conforme fabricante (validade usual 7–14 dias).",
-    "maxConcEV": "",
-    "doses": {
-      "vo": "45 a 90 mg/kg/dia, divididos de 8/8h ou 12/12h (conforme indicação)",
-      "ev": "",
-      "im": "",
-      "sc": ""
-    },
-    "indications": [
-      {
-        "indication": "Faringoamigdalite estreptocócica",
-        "route": "VO",
-        "dose": "50 mg/kg/dia (1x/dia ou 12/12h) por 10 dias — máx. 1 g/dia"
-      },
-      {
-        "indication": "Otite Média Aguda / Pneumonia",
-        "route": "VO",
-        "dose": "80 a 90 mg/kg/dia (12/12h) — dose dobrada"
-      },
-      {
-        "indication": "Infecção Urinária (não complicada)",
-        "route": "VO",
-        "dose": "50 mg/kg/dia (8/8h)"
+    }
+
+    .med-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .med-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .med-card-header {
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .med-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .med-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .med-presentation {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cat-antibioticos { background: #dbeafe; color: #1e40af; }
+    .cat-analgesicos { background: #dcfce7; color: #166534; }
+    .cat-sedativos { background: #f3e8ff; color: #6b21a8; }
+    .cat-vasoativas { background: #fee2e2; color: #991b1b; }
+    .cat-corticoides { background: #ffedd5; color: #9a3412; }
+    .cat-anticonvulsivantes { background: #e0e7ff; color: #3730a3; }
+    .cat-outros { background: #e2e8f0; color: #334155; }
+
+    .med-quick-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .route-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .route-vo { background: var(--vo-bg); color: var(--vo-tx); }
+    .route-ev { background: var(--ev-bg); color: var(--ev-tx); }
+    .route-im { background: var(--im-bg); color: var(--im-tx); }
+    .route-sc { background: var(--sc-bg); color: var(--sc-tx); }
+
+    .max-conc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .expand-hint {
+      font-size: 0.76rem;
+      color: var(--primary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .med-details {
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 14px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .med-card.expanded .med-details {
+      display: flex;
+    }
+
+    .med-card.expanded .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .chevron-icon {
+      transition: transform 0.2s;
+    }
+
+    .detail-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .detail-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-text {
+      font-size: 0.88rem;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .doses-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .doses-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-    ],
-    "notes": "Sempre conferir a concentração do frasco (250 mg/5 mL vs 400 mg/5 mL) antes de prescrever em mL. Orientar agitar antes de cada uso."
-  },
-  {
-    "id": "ex-dipirona",
-    "name": "Dipirona (Exemplo - revisar)",
-    "category": "Analgésicos e Antitérmicos",
-    "presentation": "Ampola 500 mg/mL (2 mL = 1 g); Gotas 500 mg/mL (≈25 mg/gota); Solução oral 50 mg/mL",
-    "reconstitution": "EV: Pode ser diluída em SF 0,9% ou SG 5% (ex.: diluir para 50 mg/mL ou volume adequado ao peso) e infundida lentamente em 15–20 min.",
-    "maxConcEV": "500 mg/mL (sem diluição apenas se infusão muito lenta; preferir diluir ≤ 100 mg/mL)",
-    "doses": {
-      "vo": "10 a 20 mg/kg/dose (máx. 1 g/dose) de 6/6h se dor ou febre",
-      "ev": "10 a 20 mg/kg/dose (máx. 1 g/dose) de 6/6h — infusão lenta",
-      "im": "10 a 15 mg/kg/dose (preferir EV ou VO na pediatria)",
-      "sc": ""
-    },
-    "indications": [
-      {
-        "indication": "Dor aguda / Febre em CTI",
-        "route": "EV",
-        "dose": "15 mg/kg/dose de 6/6h"
-      },
-      {
-        "indication": "Antitérmico (uso ambulatorial/enfermaria)",
-        "route": "VO",
-        "dose": "0,5 a 0,8 gotas/kg/dose (6/6h)"
+    }
+
+    .dose-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      background: var(--surface);
+    }
+
+    .dose-item-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .indication-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .indication-table th {
+      text-align: left;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 5px 6px;
+    }
+
+    .indication-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .indication-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .obs-block {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #78350f;
+    }
+
+    .obs-block .detail-label {
+      color: #b45309;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    /* Estado Vazio */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+    }
+
+    .modal-header h2 {
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: flex;
+    }
+
+    .modal-close:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Formulário */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
       }
-    ],
-    "notes": "Administração EV rápida pode causar hipotensão grave. Monitorar pressão arterial em pacientes instáveis. Contraindicada em lactentes < 3 meses ou < 5 kg (avaliar protocolo institucional)."
-  }
-]
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-group label .req {
+      color: var(--danger);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 66px;
+      resize: vertical;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 2px;
+    }
+
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .indication-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 1.2fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .indication-row {
+        grid-template-columns: 1fr 80px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 8px;
+      }
+      .indication-row .ind-dose {
+        grid-column: 1 / -1;
+      }
+      .indication-row .ind-remove {
+        grid-column: 2 / 3;
+        justify-self: end;
+      }
+    }
+
+    /* Toast de notificação */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal de Confirmação */
+    .confirm-modal {
+      max-width: 400px;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Fixa -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Guia Pediátrico CTI</h1>
+          <div class="brand-sub">
+            <span>Consulta Rápida • Offline</span>
+            <span class="status-pill" title="Dados salvos localmente neste dispositivo">
+              <span class="status-dot"></span> Offline / Local
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost-top btn-sm" id="btnExport" title="Baixar backup em JSON">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Backup / Exportar
+        </button>
+
+        <button type="button" class="btn btn-ghost-top btn-sm" id="btnImport" title="Importar arquivo JSON">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Importar
+        </button>
+        <input type="file" id="fileImport" accept=".json,application/json" style="display:none" />
+
+        <button type="button" class="btn btn-primary-top btn-sm" id="btnNewMed">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          + Novo Medicamento
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Aviso de Segurança -->
+    <div class="clinical-notice" role="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span><strong>Atenção:</strong> Dados de exemplo para teste — valide sempre doses e diluições conforme protocolo institucional e peso do paciente.</span>
+    </div>
+
+    <!-- Busca Instantânea -->
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Buscar por medicamento, categoria ou indicação (ex: meningite, ITU, dipirona)..."
+        autocomplete="off"
+      />
+      <button type="button" id="searchClear" class="search-clear" aria-label="Limpar busca">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Filtro por Categorias -->
+    <nav class="categories-bar" id="categoriesBar" aria-label="Categorias de medicamentos"></nav>
+
+    <div class="results-meta">
+      <span id="resultsCount">Carregando medicamentos...</span>
+      <span>Toque em um card para expandir</span>
+    </div>
+
+    <!-- Lista de Medicamentos -->
+    <section class="med-grid" id="medGrid"></section>
+  </main>
+
+  <footer>
+    Guia Pediátrico CTI • Armazenamento 100% local (localStorage) — funciona sem internet.<br />
+    Faça backups periódicos em JSON para salvar no GitHub ou transferir para outro celular.
+  </footer>
+
+  <!-- Modal Cadastro / Edição -->
+  <div class="modal-backdrop" id="medModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Novo Medicamento</h2>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Fechar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="medForm" style="display:flex; flex-direction:column; overflow:hidden; flex:1;">
+        <div class="modal-body">
+          <input type="hidden" id="medId" />
+
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label for="medName">Nome do medicamento <span class="req">*</span></label>
+              <input type="text" id="medName" class="form-control" required placeholder="Ex.: Ceftriaxona" />
+            </div>
+
+            <div class="form-group">
+              <label for="medCategory">Categoria</label>
+              <select id="medCategory" class="form-control"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="medPresentation">Forma de apresentação</label>
+            <input type="text" id="medPresentation" class="form-control" placeholder="Ex.: Frasco-ampola 1 g; Suspensão oral 250 mg/5 mL" />
+          </div>
+
+          <div class="form-group">
+            <label for="medReconstitution">Como reconstituir / diluir</label>
+            <textarea id="medReconstitution" class="form-control" placeholder="Ex.: Reconstituir 1 g em 10 mL de AD (100 mg/mL). Diluir em SF 0,9% ou SG 5% para infusão."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="medMaxConcEV">Concentração máxima para via venosa (EV)</label>
+            <input type="text" id="medMaxConcEV" class="form-control" placeholder="Ex.: 40 mg/mL (infusão) | 100 mg/mL (direto em ≥ 5 min)" />
+          </div>
+
+          <!-- Doses por Via -->
+          <div class="section-divider">
+            <div class="section-title-row">
+              <span class="section-title">Doses por Via de Administração</span>
+            </div>
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="doseVO">Oral (VO)</label>
+                <input type="text" id="doseVO" class="form-control" placeholder="Ex.: 50 mg/kg/dia de 8/8h" />
+              </div>
+              <div class="form-group">
+                <label for="doseEV">Venosa (EV)</label>
+                <input type="text" id="doseEV" class="form-control" placeholder="Ex.: 50-100 mg/kg/dia" />
+              </div>
+              <div class="form-group">
+                <label for="doseIM">Intramuscular (IM)</label>
+                <input type="text" id="doseIM" class="form-control" placeholder="Ex.: 50 mg/kg/dose (máx 1 g)" />
+              </div>
+              <div class="form-group">
+                <label for="doseSC">Subcutânea (SC)</label>
+                <input type="text" id="doseSC" class="form-control" placeholder="Deixe em branco se não aplicável" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Doses Específicas por Indicação -->
+          <div class="section-divider">
+            <div class="section-title-row">
+              <span class="section-title">Doses por Indicação (ex.: Antibióticos)</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAddIndication">+ Adicionar Indicação</button>
+            </div>
+            <div id="indicationsContainer"></div>
+          </div>
+
+          <!-- Observações -->
+          <div class="section-divider">
+            <div class="form-group">
+              <label for="medNotes">Observações / Alertas de segurança</label>
+              <textarea id="medNotes" class="form-control" placeholder="Ex.: Tempo de infusão, ajuste renal, incompatibilidade com cálcio/Ringer Lactato..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Medicamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação de Exclusão -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h2>Confirmar exclusão</h2>
+        <button type="button" class="modal-close" id="btnCloseConfirm" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size:0.92rem;">Deseja realmente excluir este medicamento?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelDelete">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmDelete">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "guia_pediatrico_cti_v1";
+
+      const CATEGORIES = [
+        "Antibióticos",
+        "Analgésicos e Antitérmicos",
+        "Sedativos / Analgo-sedação",
+        "Drogas Vasoativas",
+        "Corticoides",
+        "Anticonvulsivantes",
+        "Outros"
+      ];
+
+      // Mapeamento de classes CSS para badges de categoria
+      const CATEGORY_CLASS = {
+        "Antibióticos": "cat-antibioticos",
+        "Analgésicos e Antitérmicos": "cat-analgesicos",
+        "Sedativos / Analgo-sedação": "cat-sedativos",
+        "Drogas Vasoativas": "cat-vasoativas",
+        "Corticoides": "cat-corticoides",
+        "Anticonvulsivantes": "cat-anticonvulsivantes",
+        "Outros": "cat-outros"
+      };
+
+      // Dados iniciais de demonstração (apenas para teste inicial)
+      const DEFAULT_MEDS = [
+        {
+          id: "ex-ceftriaxona",
+          name: "Ceftriaxona (Exemplo - revisar)",
+          category: "Antibióticos",
+          presentation: "Frasco-ampola 500 mg e 1 g (pó para solução injetável)",
+          reconstitution: "EV: Reconstituir 1 g em 10 mL de AD (100 mg/mL). Diluir em SF 0,9% ou SG 5% (50 a 100 mL) para infusão em 30 min.\nIM: Reconstituir 1 g em 3,5 mL de lidocaína 1% (uso exclusivo IM profundo).",
+          maxConcEV: "40 mg/mL (infusão EV intermitente)",
+          doses: {
+            vo: "",
+            ev: "50 a 100 mg/kg/dia, divididos 1x/dia ou 12/12h (máx. 4 g/dia em infecções graves)",
+            im: "50 mg/kg/dose única ou 1x/dia (máx. 1 g por sítio de aplicação)",
+            sc: ""
+          },
+          indications: [
+            { indication: "Meningite / Sepse grave", route: "EV", dose: "100 mg/kg/dia (12/12h) — máx. 4 g/dia" },
+            { indication: "Infecção Urinária (ITU) febril", route: "EV/IM", dose: "50 a 75 mg/kg/dia (1x/dia) — máx. 2 g/dia" },
+            { indication: "Otite Média Aguda (refratária)", route: "IM", dose: "50 mg/kg/dose (1x/dia por 1-3 dias)" }
+          ],
+          notes: "NÃO administrar simultaneamente com soluções contendo cálcio (ex.: Ringer Lactato) no mesmo acesso pelo risco de precipitação fatal. Evitar em neonatos com hiperbilirrubinemia."
+        },
+        {
+          id: "ex-amoxicilina",
+          name: "Amoxicilina (Exemplo - revisar)",
+          category: "Antibióticos",
+          presentation: "Suspensão oral 250 mg/5 mL (50 mg/mL) e 400 mg/5 mL; Cápsula 500 mg",
+          reconstitution: "Adicionar água filtrada até a marca do frasco, agitar vigorosamente até homogeneizar. Conservar em geladeira ou temperatura ambiente conforme fabricante (validade usual 7–14 dias).",
+          maxConcEV: "",
+          doses: {
+            vo: "45 a 90 mg/kg/dia, divididos de 8/8h ou 12/12h (conforme indicação)",
+            ev: "",
+            im: "",
+            sc: ""
+          },
+          indications: [
+            { indication: "Faringoamigdalite estreptocócica", route: "VO", dose: "50 mg/kg/dia (1x/dia ou 12/12h) por 10 dias — máx. 1 g/dia" },
+            { indication: "Otite Média Aguda / Pneumonia", route: "VO", dose: "80 a 90 mg/kg/dia (12/12h) — dose dobrada" },
+            { indication: "Infecção Urinária (não complicada)", route: "VO", dose: "50 mg/kg/dia (8/8h)" }
+          ],
+          notes: "Sempre conferir a concentração do frasco (250 mg/5 mL vs 400 mg/5 mL) antes de prescrever em mL. Orientar agitar antes de cada uso."
+        },
+        {
+          id: "ex-dipirona",
+          name: "Dipirona (Exemplo - revisar)",
+          category: "Analgésicos e Antitérmicos",
+          presentation: "Ampola 500 mg/mL (2 mL = 1 g); Gotas 500 mg/mL (≈25 mg/gota); Solução oral 50 mg/mL",
+          reconstitution: "EV: Pode ser diluída em SF 0,9% ou SG 5% (ex.: diluir para 50 mg/mL ou volume adequado ao peso) e infundida lentamente em 15–20 min.",
+          maxConcEV: "500 mg/mL (sem diluição apenas se infusão muito lenta; preferir diluir ≤ 100 mg/mL)",
+          doses: {
+            vo: "10 a 20 mg/kg/dose (máx. 1 g/dose) de 6/6h se dor ou febre",
+            ev: "10 a 20 mg/kg/dose (máx. 1 g/dose) de 6/6h — infusão lenta",
+            im: "10 a 15 mg/kg/dose (preferir EV ou VO na pediatria)",
+            sc: ""
+          },
+          indications: [
+            { indication: "Dor aguda / Febre em CTI", route: "EV", dose: "15 mg/kg/dose de 6/6h" },
+            { indication: "Antitérmico (uso ambulatorial/enfermaria)", route: "VO", dose: "0,5 a 0,8 gotas/kg/dose (6/6h)" }
+          ],
+          notes: "Administração EV rápida pode causar hipotensão grave. Monitorar pressão arterial em pacientes instáveis. Contraindicada em lactentes < 3 meses ou < 5 kg (avaliar protocolo institucional)."
+        }
+      ];
+
+      // Estado da aplicação
+      let medications = [];
+      let selectedCategory = "Todos";
+      let searchQuery = "";
+      let expandedIds = new Set();
+      let pendingDeleteId = null;
+
+      // Elementos DOM
+      const categoriesBar = document.getElementById("categoriesBar");
+      const medGrid = document.getElementById("medGrid");
+      const resultsCount = document.getElementById("resultsCount");
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+
+      const medModal = document.getElementById("medModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const medForm = document.getElementById("medForm");
+      const medCategorySelect = document.getElementById("medCategory");
+      const indicationsContainer = document.getElementById("indicationsContainer");
+
+      const confirmModal = document.getElementById("confirmModal");
+      const confirmMessage = document.getElementById("confirmMessage");
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      // Utilidades
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function generateId() {
+        return "med-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+      }
+
+      // Persistência Local
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              medications = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          console.error("Erro ao carregar localStorage:", err);
+        }
+        medications = JSON.parse(JSON.stringify(DEFAULT_MEDS));
+        saveData();
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(medications));
+        } catch (err) {
+          console.error("Erro ao salvar localStorage:", err);
+          showToast("Atenção: não foi possível salvar no armazenamento local.");
+        }
+      }
+
+      // Renderização de Categorias
+      function initCategorySelect() {
+        medCategorySelect.innerHTML = CATEGORIES.map(
+          (cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`
+        ).join("");
+      }
+
+      function renderCategories() {
+        const allCats = ["Todos", ...CATEGORIES];
+        categoriesBar.innerHTML = allCats
+          .map((cat) => {
+            const active = selectedCategory === cat ? "active" : "";
+            return `<button type="button" class="cat-chip ${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+          })
+          .join("");
+
+        categoriesBar.querySelectorAll(".cat-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedCategory = btn.dataset.cat;
+            renderCategories();
+            renderMedications();
+          });
+        });
+      }
+
+      // Filtro e Renderização dos Cards
+      function getFilteredMeds() {
+        const q = searchQuery.trim().toLowerCase();
+        return medications
+          .filter((med) => {
+            if (selectedCategory !== "Todos" && med.category !== selectedCategory) {
+              return false;
+            }
+            if (!q) return true;
+            const inName = (med.name || "").toLowerCase().includes(q);
+            const inCat = (med.category || "").toLowerCase().includes(q);
+            const inPres = (med.presentation || "").toLowerCase().includes(q);
+            const inInd = Array.isArray(med.indications) && med.indications.some(
+              (i) => (i.indication || "").toLowerCase().includes(q) || (i.dose || "").toLowerCase().includes(q)
+            );
+            return inName || inCat || inPres || inInd;
+          })
+          .sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt-BR"));
+      }
+
+      function renderMedications() {
+        const list = getFilteredMeds();
+        resultsCount.textContent = `${list.length} medicamento${list.length === 1 ? "" : "s"} encontrado${list.length === 1 ? "" : "s"}`;
+
+        if (list.length === 0) {
+          medGrid.innerHTML = `
+            <div class="empty-state">
+              <h3>Nenhum medicamento encontrado</h3>
+              <p>Tente limpar a busca, trocar a categoria ou cadastrar um novo item clicando em <strong>"+ Novo Medicamento"</strong>.</p>
+            </div>
+          `;
+          return;
+        }
+
+        medGrid.innerHTML = list
+          .map((med) => {
+            const catCls = CATEGORY_CLASS[med.category] || "cat-outros";
+            const isExpanded = expandedIds.has(med.id);
+            const d = med.doses || {};
+
+            const routeBadges = [
+              d.vo ? `<span class="route-badge route-vo">VO</span>` : "",
+              d.ev ? `<span class="route-badge route-ev">EV</span>` : "",
+              d.im ? `<span class="route-badge route-im">IM</span>` : "",
+              d.sc ? `<span class="route-badge route-sc">SC</span>` : ""
+            ].filter(Boolean).join("");
+
+            const doseItems = [
+              d.vo ? { label: "Oral (VO)", cls: "route-vo", val: d.vo } : null,
+              d.ev ? { label: "Venosa (EV)", cls: "route-ev", val: d.ev } : null,
+              d.im ? { label: "Intramuscular (IM)", cls: "route-im", val: d.im } : null,
+              d.sc ? { label: "Subcutânea (SC)", cls: "route-sc", val: d.sc } : null
+            ].filter(Boolean);
+
+            const hasIndications = Array.isArray(med.indications) && med.indications.length > 0;
+
+            return `
+              <article class="med-card ${isExpanded ? "expanded" : ""}" data-id="${escapeHtml(med.id)}">
+                <div class="med-card-header" data-toggle="${escapeHtml(med.id)}">
+                  <div class="med-top-row">
+                    <div>
+                      <h2 class="med-title">${escapeHtml(med.name)}</h2>
+                      ${med.presentation ? `<p class="med-presentation">${escapeHtml(med.presentation)}</p>` : ""}
+                    </div>
+                    <span class="cat-badge ${catCls}">${escapeHtml(med.category || "Outros")}</span>
+                  </div>
+
+                  <div class="med-quick-badges">
+                    ${routeBadges}
+                    ${med.maxConcEV ? `
+                      <span class="max-conc-pill" title="Concentração máxima venosa">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        Conc. máx EV: ${escapeHtml(med.maxConcEV)}
+                      </span>
+                    ` : ""}
+                    <span class="expand-hint">
+                      ${isExpanded ? "Recolher" : "Ver detalhes"}
+                      <svg class="chevron-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <polyline points="6 9 12 15 18 9"/>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="med-details">
+                  ${med.reconstitution ? `
+                    <div class="detail-block">
+                      <div class="detail-label">Reconstituição e Diluição</div>
+                      <div class="detail-text">${escapeHtml(med.reconstitution)}</div>
+                    </div>
+                  ` : ""}
+
+                  <div class="detail-block">
+                    <div class="detail-label">Doses por Via de Administração</div>
+                    ${doseItems.length > 0 ? `
+                      <div class="doses-grid">
+                        ${doseItems.map((item) => `
+                          <div class="dose-item">
+                            <div class="dose-item-head">
+                              <span class="route-badge ${item.cls}">${escapeHtml(item.label)}</span>
+                            </div>
+                            <div class="detail-text">${escapeHtml(item.val)}</div>
+                          </div>
+                        `).join("")}
+                      </div>
+                    ` : `<p class="detail-text" style="color:var(--text-muted)">Não aplicável / não informado.</p>`}
+                  </div>
+
+                  ${hasIndications ? `
+                    <div class="detail-block">
+                      <div class="detail-label">Doses Específicas por Indicação</div>
+                      <table class="indication-table">
+                        <thead>
+                          <tr>
+                            <th>Indicação</th>
+                            <th>Via</th>
+                            <th>Dose / Posologia</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          ${med.indications.map((ind) => `
+                            <tr>
+                              <td><strong>${escapeHtml(ind.indication)}</strong></td>
+                              <td>${escapeHtml(ind.route || "-")}</td>
+                              <td>${escapeHtml(ind.dose || "-")}</td>
+                            </tr>
+                          `).join("")}
+                        </tbody>
+                      </table>
+                    </div>
+                  ` : ""}
+
+                  ${med.notes ? `
+                    <div class="detail-block obs-block">
+                      <div class="detail-label">Observações / Alertas de Segurança</div>
+                      <div class="detail-text">${escapeHtml(med.notes)}</div>
+                    </div>
+                  ` : ""}
+
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" data-edit="${escapeHtml(med.id)}">Editar</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-delete="${escapeHtml(med.id)}">Excluir</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        // Eventos dos cards
+        medGrid.querySelectorAll("[data-toggle]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const id = el.dataset.toggle;
+            if (expandedIds.has(id)) expandedIds.delete(id);
+            else expandedIds.add(id);
+            renderMedications();
+          });
+        });
+
+        medGrid.querySelectorAll("[data-edit]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openEditModal(btn.dataset.edit);
+          });
+        });
+
+        medGrid.querySelectorAll("[data-delete]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openConfirmDelete(btn.dataset.delete);
+          });
+        });
+      }
+
+      // Linhas dinâmicas de indicações no formulário
+      function addIndicationRow(ind = { indication: "", route: "EV", dose: "" }) {
+        const row = document.createElement("div");
+        row.className = "indication-row";
+        row.innerHTML = `
+          <input type="text" class="form-control ind-name" placeholder="Indicação (ex: ITU, Meningite)" value="${escapeHtml(ind.indication)}" />
+          <input type="text" class="form-control ind-route" placeholder="Via (EV/VO)" value="${escapeHtml(ind.route)}" />
+          <input type="text" class="form-control ind-dose" placeholder="Dose / posologia" value="${escapeHtml(ind.dose)}" />
+          <button type="button" class="btn btn-danger btn-sm ind-remove" title="Remover linha">✕</button>
+        `;
+        row.querySelector(".ind-remove").addEventListener("click", () => row.remove());
+        indicationsContainer.appendChild(row);
+      }
+
+      // Modal Cadastro / Edição
+      function openNewModal() {
+        modalTitle.textContent = "Novo Medicamento";
+        medForm.reset();
+        document.getElementById("medId").value = "";
+        medCategorySelect.value = selectedCategory !== "Todos" ? selectedCategory : CATEGORIES[0];
+        indicationsContainer.innerHTML = "";
+        medModal.classList.add("open");
+        document.getElementById("medName").focus();
+      }
+
+      function openEditModal(id) {
+        const med = medications.find((m) => m.id === id);
+        if (!med) return;
+        modalTitle.textContent = "Editar Medicamento";
+        document.getElementById("medId").value = med.id;
+        document.getElementById("medName").value = med.name || "";
+        document.getElementById("medCategory").value = CATEGORIES.includes(med.category) ? med.category : "Outros";
+        document.getElementById("medPresentation").value = med.presentation || "";
+        document.getElementById("medReconstitution").value = med.reconstitution || "";
+        document.getElementById("medMaxConcEV").value = med.maxConcEV || "";
+        document.getElementById("doseVO").value = (med.doses && med.doses.vo) || "";
+        document.getElementById("doseEV").value = (med.doses && med.doses.ev) || "";
+        document.getElementById("doseIM").value = (med.doses && med.doses.im) || "";
+        document.getElementById("doseSC").value = (med.doses && med.doses.sc) || "";
+        document.getElementById("medNotes").value = med.notes || "";
+
+        indicationsContainer.innerHTML = "";
+        if (Array.isArray(med.indications)) {
+          med.indications.forEach((ind) => addIndicationRow(ind));
+        }
+        medModal.classList.add("open");
+      }
+
+      function closeModal() {
+        medModal.classList.remove("open");
+      }
+
+      // Salvar formulário
+      medForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("medName").value.trim();
+        if (!name) {
+          showToast("Informe o nome do medicamento.");
+          return;
+        }
+
+        const indications = [];
+        indicationsContainer.querySelectorAll(".indication-row").forEach((row) => {
+          const indication = row.querySelector(".ind-name").value.trim();
+          const route = row.querySelector(".ind-route").value.trim();
+          const dose = row.querySelector(".ind-dose").value.trim();
+          if (indication || dose) {
+            indications.push({ indication, route, dose });
+          }
+        });
+
+        const existingId = document.getElementById("medId").value;
+        const payload = {
+          id: existingId || generateId(),
+          name,
+          category: document.getElementById("medCategory").value,
+          presentation: document.getElementById("medPresentation").value.trim(),
+          reconstitution: document.getElementById("medReconstitution").value.trim(),
+          maxConcEV: document.getElementById("medMaxConcEV").value.trim(),
+          doses: {
+            vo: document.getElementById("doseVO").value.trim(),
+            ev: document.getElementById("doseEV").value.trim(),
+            im: document.getElementById("doseIM").value.trim(),
+            sc: document.getElementById("doseSC").value.trim()
+          },
+          indications,
+          notes: document.getElementById("medNotes").value.trim()
+        };
+
+        if (existingId) {
+          const idx = medications.findIndex((m) => m.id === existingId);
+          if (idx !== -1) medications[idx] = payload;
+          showToast("Medicamento atualizado!");
+        } else {
+          medications.push(payload);
+          expandedIds.add(payload.id);
+          showToast("Medicamento cadastrado!");
+        }
+
+        saveData();
+        closeModal();
+        renderMedications();
+      });
+
+      // Exclusão com confirmação
+      function openConfirmDelete(id) {
+        const med = medications.find((m) => m.id === id);
+        if (!med) return;
+        pendingDeleteId = id;
+        confirmMessage.textContent = `Deseja realmente excluir "${med.name}" do guia local?`;
+        confirmModal.classList.add("open");
+      }
+
+      function closeConfirmDelete() {
+        pendingDeleteId = null;
+        confirmModal.classList.remove("open");
+      }
+
+      document.getElementById("btnConfirmDelete").addEventListener("click", () => {
+        if (!pendingDeleteId) return;
+        medications = medications.filter((m) => m.id !== pendingDeleteId);
+        expandedIds.delete(pendingDeleteId);
+        saveData();
+        closeConfirmDelete();
+        renderMedications();
+        showToast("Medicamento excluído.");
+      });
+
+      // Exportar JSON (Backup)
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const dataStr = JSON.stringify(medications, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const date = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `guia-pediatrico-cti-backup-${date}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Backup JSON exportado!");
+      });
+
+      // Importar JSON
+      const fileImport = document.getElementById("fileImport");
+      document.getElementById("btnImport").addEventListener("click", () => fileImport.click());
+
+      fileImport.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!Array.isArray(parsed)) {
+              throw new Error("Formato inválido");
+            }
+            medications = parsed.map((m) => ({
+              id: m.id || generateId(),
+              name: String(m.name || "Sem nome"),
+              category: CATEGORIES.includes(m.category) ? m.category : "Outros",
+              presentation: m.presentation || "",
+              reconstitution: m.reconstitution || "",
+              maxConcEV: m.maxConcEV || "",
+              doses: m.doses || { vo: "", ev: "", im: "", sc: "" },
+              indications: Array.isArray(m.indications) ? m.indications : [],
+              notes: m.notes || ""
+            }));
+            saveData();
+            renderMedications();
+            showToast(`Importados ${medications.length} medicamento(s)!`);
+          } catch (err) {
+            console.error(err);
+            showToast("Erro: arquivo JSON inválido.");
+          } finally {
+            fileImport.value = "";
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Busca instantânea
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        searchClear.style.display = searchQuery ? "flex" : "none";
+        renderMedications();
+      });
+
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        searchClear.style.display = "none";
+        renderMedications();
+        searchInput.focus();
+      });
+
+      // Botões gerais
+      document.getElementById("btnNewMed").addEventListener("click", openNewModal);
+      document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+      document.getElementById("btnCancelModal").addEventListener("click", closeModal);
+      document.getElementById("btnAddIndication").addEventListener("click", () => addIndicationRow());
+      document.getElementById("btnCloseConfirm").addEventListener("click", closeConfirmDelete);
+      document.getElementById("btnCancelDelete").addEventListener("click", closeConfirmDelete);
+
+      // Fechar modal ao clicar fora
+      medModal.addEventListener("click", (e) => { if (e.target === medModal) closeModal(); });
+      confirmModal.addEventListener("click", (e) => { if (e.target === confirmModal) closeConfirmDelete(); });
+
+      // Inicialização
+      initCategorySelect();
+      loadData();
+      renderCategories();
+      renderMedications();
+    })();
+  </script>
+</body>
+</html>
