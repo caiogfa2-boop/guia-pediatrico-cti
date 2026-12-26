@@ -1,0 +1,93 @@
+[
+  {
+    "id": "ex-ceftriaxona",
+    "name": "Ceftriaxona (Exemplo - revisar)",
+    "category": "Antibióticos",
+    "presentation": "Frasco-ampola 500 mg e 1 g (pó para solução injetável)",
+    "reconstitution": "EV: Reconstituir 1 g em 10 mL de AD (100 mg/mL). Diluir em SF 0,9% ou SG 5% (50 a 100 mL) para infusão em 30 min.\nIM: Reconstituir 1 g em 3,5 mL de lidocaína 1% (uso exclusivo IM profundo).",
+    "maxConcEV": "40 mg/mL (infusão EV intermitente)",
+    "doses": {
+      "vo": "",
+      "ev": "50 a 100 mg/kg/dia, divididos 1x/dia ou 12/12h (máx. 4 g/dia em infecções graves)",
+      "im": "50 mg/kg/dose única ou 1x/dia (máx. 1 g por sítio de aplicação)",
+      "sc": ""
+    },
+    "indications": [
+      {
+        "indication": "Meningite / Sepse grave",
+        "route": "EV",
+        "dose": "100 mg/kg/dia (12/12h) — máx. 4 g/dia"
+      },
+      {
+        "indication": "Infecção Urinária (ITU) febril",
+        "route": "EV/IM",
+        "dose": "50 a 75 mg/kg/dia (1x/dia) — máx. 2 g/dia"
+      },
+      {
+        "indication": "Otite Média Aguda (refratária)",
+        "route": "IM",
+        "dose": "50 mg/kg/dose (1x/dia por 1-3 dias)"
+      }
+    ],
+    "notes": "NÃO administrar simultaneamente com soluções contendo cálcio (ex.: Ringer Lactato) no mesmo acesso pelo risco de precipitação fatal. Evitar em neonatos com hiperbilirrubinemia."
+  },
+  {
+    "id": "ex-amoxicilina",
+    "name": "Amoxicilina (Exemplo - revisar)",
+    "category": "Antibióticos",
+    "presentation": "Suspensão oral 250 mg/5 mL (50 mg/mL) e 400 mg/5 mL; Cápsula 500 mg",
+    "reconstitution": "Adicionar água filtrada até a marca do frasco, agitar vigorosamente até homogeneizar. Conservar em geladeira ou temperatura ambiente conforme fabricante (validade usual 7–14 dias).",
+    "maxConcEV": "",
+    "doses": {
+      "vo": "45 a 90 mg/kg/dia, divididos de 8/8h ou 12/12h (conforme indicação)",
+      "ev": "",
+      "im": "",
+      "sc": ""
+    },
+    "indications": [
+      {
+        "indication": "Faringoamigdalite estreptocócica",
+        "route": "VO",
+        "dose": "50 mg/kg/dia (1x/dia ou 12/12h) por 10 dias — máx. 1 g/dia"
+      },
+      {
+        "indication": "Otite Média Aguda / Pneumonia",
+        "route": "VO",
+        "dose": "80 a 90 mg/kg/dia (12/12h) — dose dobrada"
+      },
+      {
+        "indication": "Infecção Urinária (não complicada)",
+        "route": "VO",
+        "dose": "50 mg/kg/dia (8/8h)"
+      }
+    ],
+    "notes": "Sempre conferir a concentração do frasco (250 mg/5 mL vs 400 mg/5 mL) antes de prescrever em mL. Orientar agitar antes de cada uso."
+  },
+  {
+    "id": "ex-dipirona",
+    "name": "Dipirona (Exemplo - revisar)",
+    "category": "Analgésicos e Antitérmicos",
+    "presentation": "Ampola 500 mg/mL (2 mL = 1 g); Gotas 500 mg/mL (≈25 mg/gota); Solução oral 50 mg/mL",
+    "reconstitution": "EV: Pode ser diluída em SF 0,9% ou SG 5% (ex.: diluir para 50 mg/mL ou volume adequado ao peso) e infundida lentamente em 15–20 min.",
+    "maxConcEV": "500 mg/mL (sem diluição apenas se infusão muito lenta; preferir diluir ≤ 100 mg/mL)",
+    "doses": {
+      "vo": "10 a 20 mg/kg/dose (máx. 1 g/dose) de 6/6h se dor ou febre",
+      "ev": "10 a 20 mg/kg/dose (máx. 1 g/dose) de 6/6h — infusão lenta",
+      "im": "10 a 15 mg/kg/dose (preferir EV ou VO na pediatria)",
+      "sc": ""
+    },
+    "indications": [
+      {
+        "indication": "Dor aguda / Febre em CTI",
+        "route": "EV",
+        "dose": "15 mg/kg/dose de 6/6h"
+      },
+      {
+        "indication": "Antitérmico (uso ambulatorial/enfermaria)",
+        "route": "VO",
+        "dose": "0,5 a 0,8 gotas/kg/dose (6/6h)"
+      }
+    ],
+    "notes": "Administração EV rápida pode causar hipotensão grave. Monitorar pressão arterial em pacientes instáveis. Contraindicada em lactentes < 3 meses ou < 5 kg (avaliar protocolo institucional)."
+  }
+]
