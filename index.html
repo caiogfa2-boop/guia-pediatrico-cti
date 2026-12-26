@@ -711,6 +711,92 @@
       background: #d5eaf0;
     }
 
+    /* Seção recolhível (Accordion) para ajuste manual na calculadora */
+    details.calc-accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.calc-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+      background: var(--surface-alt);
+      transition: background 0.15s;
+    }
+
+    details.calc-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.calc-accordion summary:hover {
+      background: var(--primary-light);
+    }
+
+    details.calc-accordion .acc-chevron {
+      transition: transform 0.2s ease;
+    }
+
+    details.calc-accordion[open] .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .calc-accordion-body {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .auto-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #b6d8e0;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .calc-auto-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .calc-auto-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .calc-metric.highlight {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .calc-metric.highlight .calc-metric-value {
+      color: var(--success);
+    }
+
     .detail-block {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1143,9 +1229,10 @@
       <div class="calc-layout">
         <!-- Coluna de Entradas -->
         <div>
+          <!-- Card Principal Simplificado: Apenas Peso e Medicamento -->
           <div class="calc-card">
             <div class="calc-card-title">
-              <span>1. Paciente e Medicamento</span>
+              <span>Cálculo Automático Rápido</span>
               <button type="button" class="btn btn-secondary btn-sm" id="btnCalcClear">Limpar</button>
             </div>
             <div class="form-grid form-grid-2">
@@ -1154,169 +1241,212 @@
                 <input type="number" step="0.1" min="0.1" id="calcWeight" class="form-control" value="10" placeholder="Ex.: 10" />
               </div>
               <div class="form-group">
-                <label for="calcMedSelect">Medicamento cadastrado (opcional)</label>
+                <label for="calcMedSelect">Medicamento cadastrado <span class="req">*</span></label>
                 <select id="calcMedSelect" class="form-control">
-                  <option value="">— Uso livre / manual —</option>
+                  <option value="">— Selecione ou use manual —</option>
                 </select>
               </div>
+            </div>
+
+            <!-- Seletor rápido de indicação quando o medicamento possuir indicações -->
+            <div class="form-group" id="calcIndGroup" style="margin-top:10px; display:none;">
+              <label for="calcIndSelect">Indicação clínica / Posologia de referência</label>
+              <select id="calcIndSelect" class="form-control">
+                <option value="">— Dose padrão do medicamento —</option>
+              </select>
+            </div>
+
+            <div id="calcAutoHint" class="auto-summary-pill" style="display:none;">
+              ⚡ Calculado automaticamente pela concentração máxima EV e apresentação cadastrada
             </div>
           </div>
 
-          <div class="calc-card">
-            <div class="calc-card-title"><span>2. Dose Desejada e Frequência</span></div>
-            <div class="form-grid form-grid-3">
-              <div class="form-group">
-                <label for="calcDoseValue">Valor da dose <span class="req">*</span></label>
-                <input type="number" step="any" min="0" id="calcDoseValue" class="form-control" value="25" placeholder="Ex.: 25" />
+          <!-- Seção Recolhível Opcional: Ajustar parâmetros manualmente -->
+          <details class="calc-accordion" id="calcManualAccordion">
+            <summary>
+              <span style="display:inline-flex; align-items:center; gap:8px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                Ajustar parâmetros manualmente (opcional)
+              </span>
+              <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+
+            <div class="calc-accordion-body">
+              <div>
+                <div class="detail-label" style="margin-bottom:8px;">Dose e Frequência</div>
+                <div class="form-grid form-grid-3">
+                  <div class="form-group">
+                    <label for="calcDoseValue">Valor da dose</label>
+                    <input type="number" step="any" min="0" id="calcDoseValue" class="form-control" value="25" placeholder="Ex.: 25" />
+                  </div>
+                  <div class="form-group">
+                    <label for="calcDoseUnit">Unidade</label>
+                    <select id="calcDoseUnit" class="form-control">
+                      <option value="mg/kg/dose">mg/kg/dose</option>
+                      <option value="mg/kg/dia">mg/kg/dia</option>
+                      <option value="mcg/kg/dose">mcg/kg/dose</option>
+                      <option value="mcg/kg/min">mcg/kg/min</option>
+                      <option value="UI/kg/dose">UI/kg/dose</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="calcFreq">Frequência</label>
+                    <select id="calcFreq" class="form-control">
+                      <option value="1" data-label="dose única">Dose única</option>
+                      <option value="1" data-label="24/24h (1x/dia)">24/24h (1x/dia)</option>
+                      <option value="2" data-label="12/12h (2x/dia)">12/12h (2x/dia)</option>
+                      <option value="3" data-label="8/8h (3x/dia)" selected>8/8h (3x/dia)</option>
+                      <option value="4" data-label="6/6h (4x/dia)">6/6h (4x/dia)</option>
+                      <option value="6" data-label="4/4h (6x/dia)">4/4h (6x/dia)</option>
+                    </select>
+                  </div>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="calcDoseUnit">Unidade</label>
-                <select id="calcDoseUnit" class="form-control">
-                  <option value="mg/kg/dose">mg/kg/dose</option>
-                  <option value="mg/kg/dia">mg/kg/dia</option>
-                  <option value="mcg/kg/dose">mcg/kg/dose</option>
-                  <option value="mcg/kg/min">mcg/kg/min</option>
-                  <option value="UI/kg/dose">UI/kg/dose</option>
-                </select>
+
+              <div class="section-divider">
+                <div class="detail-label" style="margin-bottom:8px;">Apresentação e Reconstituição</div>
+                <div class="mode-switch" role="tablist">
+                  <button type="button" class="mode-btn active" id="modeReconst" data-mode="reconst">Frasco-ampola (Reconstituir)</button>
+                  <button type="button" class="mode-btn" id="modeLiquid" data-mode="liquid">Líquido / Ampola pronta</button>
+                </div>
+
+                <!-- Modo Reconstituição -->
+                <div id="fieldsReconst" class="form-grid form-grid-3">
+                  <div class="form-group">
+                    <label for="calcVialMg">Frasco (mg)</label>
+                    <input type="number" step="any" min="0" id="calcVialMg" class="form-control" value="1000" placeholder="Ex.: 1000" />
+                  </div>
+                  <div class="form-group">
+                    <label for="calcReconstVol">Vol. reconstituição (mL)</label>
+                    <input type="number" step="any" min="0" id="calcReconstVol" class="form-control" value="10" placeholder="Ex.: 10" />
+                  </div>
+                  <div class="form-group">
+                    <label for="calcReconstDiluent">Diluente</label>
+                    <select id="calcReconstDiluent" class="form-control">
+                      <option value="Água Destilada (AD)">Água Destilada (AD)</option>
+                      <option value="SF 0,9%">SF 0,9%</option>
+                      <option value="SG 5%">SG 5%</option>
+                      <option value="Lidocaína 1% (IM)">Lidocaína 1% (IM)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Modo Líquido / Ampola pronta -->
+                <div id="fieldsLiquid" class="form-grid form-grid-2" style="display:none;">
+                  <div class="form-group">
+                    <label for="calcLiqMg">Quantidade (mg ou UI)</label>
+                    <input type="number" step="any" min="0" id="calcLiqMg" class="form-control" value="500" placeholder="Ex.: 250 ou 500" />
+                  </div>
+                  <div class="form-group">
+                    <label for="calcLiqMl">Em quantos mL?</label>
+                    <input type="number" step="any" min="0" id="calcLiqMl" class="form-control" value="1" placeholder="Ex.: 5 ou 1" />
+                  </div>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="calcFreq">Frequência</label>
-                <select id="calcFreq" class="form-control">
-                  <option value="1" data-label="dose única">Dose única</option>
-                  <option value="1" data-label="24/24h (1x/dia)">24/24h (1x/dia)</option>
-                  <option value="2" data-label="12/12h (2x/dia)">12/12h (2x/dia)</option>
-                  <option value="3" data-label="8/8h (3x/dia)" selected>8/8h (3x/dia)</option>
-                  <option value="4" data-label="6/6h (4x/dia)">6/6h (4x/dia)</option>
-                  <option value="6" data-label="4/4h (6x/dia)">4/4h (6x/dia)</option>
-                </select>
+
+              <div class="section-divider">
+                <div class="detail-label" style="margin-bottom:8px;">Diluição Final (EV), Via e Infusão</div>
+                <div class="form-grid form-grid-3">
+                  <div class="form-group">
+                    <label for="calcFinalDilVol">Diluente final (mL)</label>
+                    <input type="number" step="any" min="0" id="calcFinalDilVol" class="form-control" value="" placeholder="Auto (conc. máx.)" />
+                  </div>
+                  <div class="form-group">
+                    <label for="calcFinalDilType">Solução final</label>
+                    <select id="calcFinalDilType" class="form-control">
+                      <option value="SF 0,9%">SF 0,9%</option>
+                      <option value="SG 5%">SG 5%</option>
+                      <option value="Água Destilada">Água Destilada</option>
+                      <option value="Ringer Lactato">Ringer Lactato</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="calcMaxConc">Conc. máx. EV (mg/mL)</label>
+                    <input type="number" step="any" min="0" id="calcMaxConc" class="form-control" value="" placeholder="Ex.: 40" />
+                  </div>
+                </div>
+
+                <div class="form-grid form-grid-2" style="margin-top:10px;">
+                  <div class="form-group">
+                    <label for="calcRoute">Via de administração</label>
+                    <select id="calcRoute" class="form-control">
+                      <option value="EV">EV (Venosa)</option>
+                      <option value="VO">VO (Oral)</option>
+                      <option value="IM">IM (Intramuscular)</option>
+                      <option value="SC">SC (Subcutânea)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="calcInfusionTime">Tempo de infusão</label>
+                    <select id="calcInfusionTime" class="form-control">
+                      <option value="30" selected>30 min</option>
+                      <option value="60">1 h (60 min)</option>
+                      <option value="15">15 min</option>
+                      <option value="120">2 h (120 min)</option>
+                      <option value="20">20 min</option>
+                      <option value="5">5 min (direto lento)</option>
+                      <option value="0">Em bolus / imediato</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="calcUseTotalVol" checked />
+                  Calcular vazão na bomba (mL/h) considerando volume total (aspirado + diluente)
+                </label>
+                <label class="checkbox-inline" style="margin-left:10px;">
+                  <input type="checkbox" id="calcAutoDilute" checked />
+                  Calcular diluente automaticamente pela concentração máxima EV
+                </label>
               </div>
             </div>
-          </div>
-
-          <div class="calc-card">
-            <div class="calc-card-title"><span>3. Apresentação e Reconstituição</span></div>
-            <div class="mode-switch" role="tablist">
-              <button type="button" class="mode-btn active" id="modeReconst" data-mode="reconst">Frasco-ampola (Reconstituir)</button>
-              <button type="button" class="mode-btn" id="modeLiquid" data-mode="liquid">Líquido / Ampola pronta</button>
-            </div>
-
-            <!-- Modo Reconstituição -->
-            <div id="fieldsReconst" class="form-grid form-grid-3">
-              <div class="form-group">
-                <label for="calcVialMg">Frasco (mg)</label>
-                <input type="number" step="any" min="0" id="calcVialMg" class="form-control" value="500" placeholder="Ex.: 500" />
-              </div>
-              <div class="form-group">
-                <label for="calcReconstVol">Vol. reconstituição (mL)</label>
-                <input type="number" step="any" min="0" id="calcReconstVol" class="form-control" value="10" placeholder="Ex.: 10" />
-              </div>
-              <div class="form-group">
-                <label for="calcReconstDiluent">Diluente</label>
-                <select id="calcReconstDiluent" class="form-control">
-                  <option value="Água Destilada (AD)">Água Destilada (AD)</option>
-                  <option value="SF 0,9%">SF 0,9%</option>
-                  <option value="SG 5%">SG 5%</option>
-                  <option value="Lidocaína 1% (IM)">Lidocaína 1% (IM)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Modo Líquido / Ampola pronta -->
-            <div id="fieldsLiquid" class="form-grid form-grid-2" style="display:none;">
-              <div class="form-group">
-                <label for="calcLiqMg">Quantidade (mg ou UI)</label>
-                <input type="number" step="any" min="0" id="calcLiqMg" class="form-control" value="500" placeholder="Ex.: 250 ou 500" />
-              </div>
-              <div class="form-group">
-                <label for="calcLiqMl">Em quantos mL?</label>
-                <input type="number" step="any" min="0" id="calcLiqMl" class="form-control" value="1" placeholder="Ex.: 5 ou 1" />
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-card">
-            <div class="calc-card-title"><span>4. Diluição Final (EV), Via e Infusão</span></div>
-            <div class="form-grid form-grid-3">
-              <div class="form-group">
-                <label for="calcFinalDilVol">Diluente final (mL)</label>
-                <input type="number" step="any" min="0" id="calcFinalDilVol" class="form-control" value="25" placeholder="Ex.: 25 (0 se puro)" />
-              </div>
-              <div class="form-group">
-                <label for="calcFinalDilType">Solução final</label>
-                <select id="calcFinalDilType" class="form-control">
-                  <option value="SF 0,9%">SF 0,9%</option>
-                  <option value="SG 5%">SG 5%</option>
-                  <option value="Água Destilada">Água Destilada</option>
-                  <option value="Ringer Lactato">Ringer Lactato</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="calcMaxConc">Conc. máx. EV (mg/mL)</label>
-                <input type="number" step="any" min="0" id="calcMaxConc" class="form-control" value="" placeholder="Ex.: 40" />
-              </div>
-            </div>
-
-            <div class="form-grid form-grid-2" style="margin-top:10px;">
-              <div class="form-group">
-                <label for="calcRoute">Via de administração</label>
-                <select id="calcRoute" class="form-control">
-                  <option value="EV">EV (Venosa)</option>
-                  <option value="VO">VO (Oral)</option>
-                  <option value="IM">IM (Intramuscular)</option>
-                  <option value="SC">SC (Subcutânea)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="calcInfusionTime">Tempo de infusão</label>
-                <select id="calcInfusionTime" class="form-control">
-                  <option value="60" selected>1 h (60 min)</option>
-                  <option value="30">30 min</option>
-                  <option value="15">15 min</option>
-                  <option value="120">2 h (120 min)</option>
-                  <option value="20">20 min</option>
-                  <option value="5">5 min (direto lento)</option>
-                  <option value="0">Em bolus / imediato</option>
-                </select>
-              </div>
-            </div>
-
-            <label class="checkbox-inline">
-              <input type="checkbox" id="calcUseTotalVol" checked />
-              Calcular vazão na bomba (mL/h) considerando volume total (aspirado + diluente)
-            </label>
-          </div>
+          </details>
         </div>
 
         <!-- Coluna de Resultados -->
         <div class="calc-results-sticky">
           <div class="calc-card">
-            <div class="calc-card-title"><span>Resultado em Tempo Real</span></div>
+            <div class="calc-card-title"><span>Resultado Automático em Tempo Real</span></div>
 
-            <div class="calc-hero-grid">
+            <div class="calc-auto-grid">
               <div class="calc-metric primary">
-                <span class="calc-metric-label">Dose por tomada</span>
-                <span class="calc-metric-value" id="resDoseMg">250 mg</span>
-                <span class="calc-metric-sub" id="resDoseSub">25 mg/kg/dose</span>
+                <span class="calc-metric-label">1. Dose calculada</span>
+                <span class="calc-metric-value" id="resDoseMg">—</span>
+                <span class="calc-metric-sub" id="resDoseSub">Informe peso</span>
               </div>
               <div class="calc-metric primary">
-                <span class="calc-metric-label">Aspirar do frasco</span>
-                <span class="calc-metric-value" id="resAspireMl">5,0 mL</span>
-                <span class="calc-metric-sub" id="resReconstConc">Conc.: 50 mg/mL</span>
+                <span class="calc-metric-label">2. Reconstituição</span>
+                <span class="calc-metric-value" id="resReconstVol">—</span>
+                <span class="calc-metric-sub" id="resReconstConc">Conc.: —</span>
+              </div>
+              <div class="calc-metric highlight">
+                <span class="calc-metric-label">3. Volume a aspirar</span>
+                <span class="calc-metric-value" id="resAspireMl">—</span>
+                <span class="calc-metric-sub" id="resAspireSub">Exato p/ dose</span>
               </div>
               <div class="calc-metric">
-                <span class="calc-metric-label">Volume final / Conc.</span>
-                <span class="calc-metric-value" id="resFinalVol">30 mL</span>
-                <span class="calc-metric-sub" id="resFinalConc">8,33 mg/mL</span>
+                <span class="calc-metric-label">4. Diluente auto</span>
+                <span class="calc-metric-value" id="resDiluentAdd">—</span>
+                <span class="calc-metric-sub" id="resMinVolSub">Vol. mín. seguro</span>
               </div>
               <div class="calc-metric">
-                <span class="calc-metric-label">Vazão na bomba (EV)</span>
-                <span class="calc-metric-value" id="resRate">30,0 mL/h</span>
-                <span class="calc-metric-sub" id="resInfLabel">Correr em 1 h</span>
+                <span class="calc-metric-label">5. Conc. final</span>
+                <span class="calc-metric-value" id="resFinalConc">—</span>
+                <span class="calc-metric-sub" id="resFinalVol">Vol. total: —</span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-metric-label">6. Vazão (bomba)</span>
+                <span class="calc-metric-value" id="resRate">—</span>
+                <span class="calc-metric-sub" id="resInfLabel">EV</span>
               </div>
             </div>
 
             <div id="resConcAlert" class="conc-alert neutral">
-              <span>Informe a concentração máxima EV (mg/mL) para validação automática de segurança.</span>
+              <span>Selecione um medicamento cadastrado para validação automática da concentração máxima EV.</span>
             </div>
 
             <div class="detail-label" style="margin-bottom:6px;">Instrução pronta para prescrição / preparo</div>
@@ -2172,6 +2302,9 @@
 
       const calcWeight = document.getElementById("calcWeight");
       const calcMedSelect = document.getElementById("calcMedSelect");
+      const calcIndGroup = document.getElementById("calcIndGroup");
+      const calcIndSelect = document.getElementById("calcIndSelect");
+      const calcAutoHint = document.getElementById("calcAutoHint");
       const calcDoseValue = document.getElementById("calcDoseValue");
       const calcDoseUnit = document.getElementById("calcDoseUnit");
       const calcFreq = document.getElementById("calcFreq");
@@ -2193,11 +2326,16 @@
       const calcRoute = document.getElementById("calcRoute");
       const calcInfusionTime = document.getElementById("calcInfusionTime");
       const calcUseTotalVol = document.getElementById("calcUseTotalVol");
+      const calcAutoDilute = document.getElementById("calcAutoDilute");
 
       const resDoseMg = document.getElementById("resDoseMg");
       const resDoseSub = document.getElementById("resDoseSub");
+      const resReconstVol = document.getElementById("resReconstVol");
       const resAspireMl = document.getElementById("resAspireMl");
+      const resAspireSub = document.getElementById("resAspireSub");
       const resReconstConc = document.getElementById("resReconstConc");
+      const resDiluentAdd = document.getElementById("resDiluentAdd");
+      const resMinVolSub = document.getElementById("resMinVolSub");
       const resFinalVol = document.getElementById("resFinalVol");
       const resFinalConc = document.getElementById("resFinalConc");
       const resRate = document.getElementById("resRate");
@@ -2249,7 +2387,11 @@
 
       function applyMedToCalculator(id) {
         const med = medications.find((m) => m.id === id);
-        if (!med) return;
+        if (!med) {
+          calcIndGroup.style.display = "none";
+          calcAutoHint.style.display = "none";
+          return;
+        }
         const c = med.calc || {};
 
         setCalcMode(c.mode === "liquid" ? "liquid" : "reconst");
@@ -2273,17 +2415,70 @@
           if (c.reconstVol !== undefined && c.reconstVol !== "") calcLiqMl.value = c.reconstVol;
         }
 
-        if (c.finalDilVol !== undefined && c.finalDilVol !== "") calcFinalDilVol.value = c.finalDilVol;
-        if (c.finalDilType) calcFinalDilType.value = c.finalDilType;
+        // Mantém diluente em modo automático se houver concentração máxima EV
         calcMaxConc.value = (c.maxConcEVNum !== undefined && c.maxConcEVNum !== "") ? c.maxConcEVNum : "";
+        if (c.finalDilType) calcFinalDilType.value = c.finalDilType;
+        if (c.maxConcEVNum > 0) {
+          calcAutoDilute.checked = true;
+          calcFinalDilVol.value = "";
+        } else if (c.finalDilVol !== undefined && c.finalDilVol !== "") {
+          calcFinalDilVol.value = c.finalDilVol;
+        } else {
+          calcFinalDilVol.value = "";
+        }
+
         if (c.route) calcRoute.value = c.route;
         if (c.infusionMin !== undefined && c.infusionMin !== "") {
           const infOpt = Array.from(calcInfusionTime.options).find((o) => Number(o.value) === Number(c.infusionMin));
           if (infOpt) calcInfusionTime.value = infOpt.value;
         }
 
+        // Preenche seletor rápido de indicações do medicamento
+        if (Array.isArray(med.indications) && med.indications.length > 0) {
+          calcIndGroup.style.display = "flex";
+          calcIndSelect.innerHTML =
+            `<option value="">— Dose padrão cadastrada —</option>` +
+            med.indications.map((ind, idx) =>
+              `<option value="${idx}">${escapeHtml(ind.indication)} (${escapeHtml(ind.route || "")} — ${escapeHtml(ind.dose || "")})</option>`
+            ).join("");
+        } else {
+          calcIndGroup.style.display = "none";
+          calcIndSelect.innerHTML = "";
+        }
+
+        calcAutoHint.style.display = "inline-flex";
         updateCalculator();
       }
+
+      // Ao escolher uma indicação clínica, tenta extrair automaticamente o valor numérico da dose
+      calcIndSelect.addEventListener("change", () => {
+        const med = medications.find((m) => m.id === calcMedSelect.value);
+        if (!med || calcIndSelect.value === "") {
+          if (med) applyMedToCalculator(med.id);
+          return;
+        }
+        const ind = med.indications[Number(calcIndSelect.value)];
+        if (!ind) return;
+        const doseStr = String(ind.dose || "");
+        const match = doseStr.match(/(\d+(?:[.,]\d+)?)/);
+        if (match) {
+          calcDoseValue.value = match[1].replace(",", ".");
+        }
+        if (/mg\/kg\/dia/i.test(doseStr)) calcDoseUnit.value = "mg/kg/dia";
+        else if (/mg\/kg\/dose/i.test(doseStr)) calcDoseUnit.value = "mg/kg/dose";
+        else if (/mcg\/kg\/min/i.test(doseStr)) calcDoseUnit.value = "mcg/kg/min";
+        else if (/mcg\/kg\/dose/i.test(doseStr)) calcDoseUnit.value = "mcg/kg/dose";
+
+        if (/12\/12h/i.test(doseStr)) calcFreq.value = "2";
+        else if (/8\/8h/i.test(doseStr)) calcFreq.value = "3";
+        else if (/6\/6h/i.test(doseStr)) calcFreq.value = "4";
+        else if (/24\/24h|1x\/dia/i.test(doseStr)) calcFreq.value = "1";
+
+        if (ind.route && ["EV", "VO", "IM", "SC"].includes(ind.route.toUpperCase())) {
+          calcRoute.value = ind.route.toUpperCase();
+        }
+        updateCalculator();
+      });
 
       function openCalculatorWithMed(id) {
         switchMainTab("calc");
@@ -2308,6 +2503,14 @@
         });
       }
 
+      // Arredonda o volume total para um valor prático de CTI (múltiplo de 5 ou 10 mL)
+      function roundPracticalVol(minVol) {
+        if (minVol <= 0) return 0;
+        if (minVol <= 10) return Math.ceil(minVol);
+        if (minVol <= 50) return Math.ceil(minVol / 5) * 5;
+        return Math.ceil(minVol / 10) * 10;
+      }
+
       function updateCalculator() {
         const weight = parseFloat(calcWeight.value) || 0;
         const doseVal = parseFloat(calcDoseValue.value) || 0;
@@ -2315,6 +2518,8 @@
         const freqNum = Math.max(1, parseFloat(calcFreq.value) || 1);
         const freqOpt = calcFreq.options[calcFreq.selectedIndex];
         const freqLabel = freqOpt ? (freqOpt.dataset.label || freqOpt.textContent) : "";
+        const route = calcRoute.value;
+        const maxConc = parseFloat(calcMaxConc.value) || 0;
 
         // 1. Dose por tomada (normalizada em mg quando aplicável)
         let dosePerTake = 0;
@@ -2344,7 +2549,7 @@
         resDoseMg.textContent = dosePerTake > 0 ? `${fmtBr(dosePerTake, dosePerTake < 10 ? 2 : 1)} ${displayUnit}` : "—";
         resDoseSub.textContent = doseExplain || "Informe peso e dose";
 
-        // 2. Concentração e volume a aspirar
+        // 2. Concentração e Reconstituição
         let conc = 0;
         let reconstTextPlain = "";
         let reconstTextHtml = "";
@@ -2357,42 +2562,72 @@
         if (calcMode === "reconst") {
           if (vialMg > 0 && reconstVol > 0) {
             conc = vialMg / reconstVol;
-            reconstTextPlain = `Reconstituir 1 frasco (${fmtBr(vialMg, 0)} mg) em ${fmtBr(reconstVol, 1)} mL de ${reconstDiluent} (${fmtBr(conc, 2)} mg/mL). `;
-            reconstTextHtml = `Reconstituir 1 frasco (${fmtBr(vialMg, 0)} mg) em ${fmtBr(reconstVol, 1)} mL de ${escapeHtml(reconstDiluent)} (${fmtBr(conc, 2)} mg/mL). `;
+            resReconstVol.textContent = `${fmtBr(reconstVol, 1)} mL`;
+            resReconstConc.textContent = `${fmtBr(conc, 2)} mg/mL (${reconstDiluent.split(" ")[0]})`;
+            reconstTextPlain = `Reconstituir 1 frasco (${fmtBr(vialMg, 0)} mg) em ${fmtBr(reconstVol, 1)} mL de ${reconstDiluent}. `;
+            reconstTextHtml = `Reconstituir 1 frasco (${fmtBr(vialMg, 0)} mg) em <strong>${fmtBr(reconstVol, 1)} mL de ${escapeHtml(reconstDiluent)}</strong>. `;
+          } else {
+            resReconstVol.textContent = "—";
+            resReconstConc.textContent = "Sem reconstituição";
           }
         } else {
           if (liqMg > 0 && liqMl > 0) {
             conc = liqMg / liqMl;
-            reconstTextPlain = `Usar apresentação líquida/pronta (${fmtBr(liqMg, 0)} ${displayUnit === "UI" ? "UI" : "mg"}/${fmtBr(liqMl, 1)} mL = ${fmtBr(conc, 2)} ${displayUnit === "UI" ? "UI" : "mg"}/mL). `;
-            reconstTextHtml = `Usar apresentação líquida/pronta (${fmtBr(liqMg, 0)} ${displayUnit === "UI" ? "UI" : "mg"}/${fmtBr(liqMl, 1)} mL = ${fmtBr(conc, 2)} ${displayUnit === "UI" ? "UI" : "mg"}/mL). `;
+            resReconstVol.textContent = "Pronto";
+            resReconstConc.textContent = `${fmtBr(conc, 2)} ${displayUnit === "UI" ? "UI" : "mg"}/mL`;
+            reconstTextPlain = `Usar apresentação líquida/pronta (${fmtBr(liqMg, 0)} ${displayUnit === "UI" ? "UI" : "mg"}/${fmtBr(liqMl, 1)} mL). `;
+            reconstTextHtml = `Usar apresentação pronta (${fmtBr(liqMg, 0)} ${displayUnit === "UI" ? "UI" : "mg"}/${fmtBr(liqMl, 1)} mL). `;
+          } else {
+            resReconstVol.textContent = "—";
+            resReconstConc.textContent = "Informe apresentação";
           }
         }
 
+        // 3. Volume a aspirar
         const aspireMl = conc > 0 ? dosePerTake / conc : 0;
         resAspireMl.textContent = aspireMl > 0 ? `${fmtBr(aspireMl, aspireMl < 1 ? 2 : 1)} mL` : "—";
-        resReconstConc.textContent = conc > 0 ? `Conc.: ${fmtBr(conc, 2)} ${displayUnit === "UI" ? "UI" : "mg"}/mL` : "Informe apresentação";
+        resAspireSub.textContent = dosePerTake > 0 ? `Equiv. a ${fmtBr(dosePerTake, 1)} ${displayUnit}` : "Exato p/ dose";
 
-        // 3. Diluição final e concentração máxima EV
-        const dilVol = parseFloat(calcFinalDilVol.value) || 0;
+        // 4. Diluição automática baseada na Concentração Máxima EV
+        const manualDilInput = calcFinalDilVol.value.trim();
+        const useAutoDil = calcAutoDilute.checked && route === "EV" && maxConc > 0 && manualDilInput === "";
         const dilType = calcFinalDilType.value;
+
+        let minTotalVol = 0;
+        let suggestedTotalVol = 0;
+        let dilVol = 0;
+
+        if (route === "EV" && dosePerTake > 0 && maxConc > 0) {
+          minTotalVol = dosePerTake / maxConc;
+          suggestedTotalVol = roundPracticalVol(Math.max(minTotalVol, aspireMl));
+        }
+
+        if (useAutoDil && dosePerTake > 0 && aspireMl > 0) {
+          dilVol = Math.max(0, suggestedTotalVol - aspireMl);
+          resDiluentAdd.textContent = dilVol > 0 ? `${fmtBr(dilVol, 1)} mL` : "0 mL (puro)";
+          resMinVolSub.textContent = `Mín. seguro: ${fmtBr(minTotalVol, 1)} mL`;
+        } else {
+          dilVol = manualDilInput === "" ? 0 : (parseFloat(manualDilInput) || 0);
+          resDiluentAdd.textContent = dilVol > 0 ? `${fmtBr(dilVol, 1)} mL` : (route === "EV" ? "0 mL (puro)" : "N/A");
+          resMinVolSub.textContent = minTotalVol > 0 ? `Mín. seguro: ${fmtBr(minTotalVol, 1)} mL` : (route === "EV" ? "Manual" : `Via ${route}`);
+        }
+
         const totalVol = aspireMl + dilVol;
         const finalConcTotal = totalVol > 0 ? dosePerTake / totalVol : 0;
-        const finalConcDilOnly = dilVol > 0 ? dosePerTake / dilVol : finalConcTotal;
 
-        const route = calcRoute.value;
         const infMin = parseInt(calcInfusionTime.value, 10) || 0;
         const infLabel = infMin === 0 ? "em bolus" : (infMin >= 60 ? `${fmtBr(infMin / 60, 1)} h` : `${infMin} min`);
 
-        resFinalVol.textContent = totalVol > 0 ? `${fmtBr(totalVol, 1)} mL` : "—";
         resFinalConc.textContent = finalConcTotal > 0 ? `${fmtBr(finalConcTotal, 2)} ${displayUnit === "UI" ? "UI" : "mg"}/mL` : "—";
+        resFinalVol.textContent = totalVol > 0 ? `Vol. final: ${fmtBr(totalVol, 1)} mL` : "Vol. total: —";
 
-        // 4. Vazão na bomba de infusão (mL/h)
+        // 5. Vazão na bomba de infusão (mL/h)
         const volForRate = calcUseTotalVol.checked ? totalVol : (dilVol > 0 ? dilVol : totalVol);
         let rateMlh = 0;
         if (route === "EV" && infMin > 0 && volForRate > 0) {
           rateMlh = volForRate / (infMin / 60);
           resRate.textContent = `${fmtBr(rateMlh, 1)} mL/h`;
-          resInfLabel.textContent = `Correr em ${infLabel} (${calcUseTotalVol.checked ? "vol. total" : "só diluente"})`;
+          resInfLabel.textContent = `Correr em ${infLabel}`;
         } else if (route === "EV" && infMin === 0) {
           resRate.textContent = "Bolus";
           resInfLabel.textContent = "Administração imediata";
@@ -2401,57 +2636,54 @@
           resInfLabel.textContent = `Via ${route}`;
         }
 
-        // 5. Alerta de concentração máxima EV
-        const maxConc = parseFloat(calcMaxConc.value) || 0;
+        // 6. Alerta visual de segurança EV
         if (route !== "EV") {
           resConcAlert.className = "conc-alert neutral";
           resConcAlert.innerHTML = `<span>Validação de concentração máxima EV não se aplica à via <strong>${escapeHtml(route)}</strong>.</span>`;
         } else if (maxConc <= 0) {
           resConcAlert.className = "conc-alert neutral";
-          resConcAlert.innerHTML = `<span>Informe a concentração máxima EV (mg/mL) para validação automática de segurança.</span>`;
-        } else if (finalConcTotal <= maxConc) {
+          resConcAlert.innerHTML = `<span>Cadastre a concentração máxima EV (mg/mL) no medicamento para ativar a diluição automática segura.</span>`;
+        } else if (finalConcTotal <= maxConc + 0.001) {
           resConcAlert.className = "conc-alert ok";
-          resConcAlert.innerHTML = `<span>✅ <strong>CONCENTRAÇÃO SEGURA:</strong> ${fmtBr(finalConcTotal, 2)} mg/mL (vol. total) está dentro do máximo EV (${fmtBr(maxConc, 2)} mg/mL).</span>`;
+          resConcAlert.innerHTML = `<span>✅ <strong>CONCENTRAÇÃO SEGURA:</strong> ${fmtBr(finalConcTotal, 2)} mg/mL está dentro do máximo EV (${fmtBr(maxConc, 2)} mg/mL).</span>`;
         } else {
           resConcAlert.className = "conc-alert danger";
-          resConcAlert.innerHTML = `<span>⚠️ <strong>ACIMA DO MÁXIMO EV!</strong> ${fmtBr(finalConcTotal, 2)} mg/mL (vol. total) ultrapassa o limite de ${fmtBr(maxConc, 2)} mg/mL. Aumente o volume do diluente!</span>`;
+          resConcAlert.innerHTML = `<span>⚠️ <strong>ACIMA DO MÁXIMO EV!</strong> ${fmtBr(finalConcTotal, 2)} mg/mL ultrapassa o limite de ${fmtBr(maxConc, 2)} mg/mL. Aumente o diluente para ≥ ${fmtBr(Math.max(0, minTotalVol - aspireMl), 1)} mL.</span>`;
         }
 
-        // 6. Texto de prescrição pronto
+        // 7. Texto de prescrição pronto para copiar
         const medName = calcMedSelect.value
           ? (medications.find((m) => m.id === calcMedSelect.value)?.name || "")
           : "";
-        const medPrefix = medName ? `[${medName}] ` : "";
+        const medPrefix = medName ? `${medName}: ` : "";
         const freqText = freqLabel === "dose única" ? "em dose única" : `de ${freqLabel.replace(" (1x/dia)", "").replace(" (2x/dia)", "").replace(" (3x/dia)", "").replace(" (4x/dia)", "").replace(" (6x/dia)", "")}`;
 
         const dilutionPlain = dilVol > 0
-          ? `e diluir em ${fmtBr(dilVol, 1)} mL de ${dilType} (volume total: ${fmtBr(totalVol, 1)} mL | conc. final: ${fmtBr(finalConcTotal, 2)} mg/mL${dilVol > 0 && Math.abs(finalConcDilOnly - finalConcTotal) > 0.05 ? ` | só diluente: ${fmtBr(finalConcDilOnly, 2)} mg/mL` : ""}). `
+          ? `e diluir em ${fmtBr(dilVol, 1)} mL de ${dilType} (volume final ${fmtBr(totalVol, 1)} mL; conc. ${fmtBr(finalConcTotal, 2)} mg/mL). `
           : `(sem diluição adicional). `;
 
         const dilutionHtml = dilVol > 0
-          ? `e diluir em <strong>${fmtBr(dilVol, 1)} mL de ${escapeHtml(dilType)}</strong> (volume total: ${fmtBr(totalVol, 1)} mL | conc. final: ${fmtBr(finalConcTotal, 2)} mg/mL). `
+          ? `e diluir em <strong>${fmtBr(dilVol, 1)} mL de ${escapeHtml(dilType)}</strong> (volume final <strong>${fmtBr(totalVol, 1)} mL</strong>; conc. ${fmtBr(finalConcTotal, 2)} mg/mL). `
           : `(sem diluição adicional). `;
 
         const infPlain = route === "EV"
-          ? (infMin > 0 ? `Correr em ${infLabel} (vazão: ${fmtBr(rateMlh, 1)} mL/h).` : `Administrar em bolus.`)
+          ? (infMin > 0 ? `em ${infLabel} (${fmtBr(rateMlh, 1)} mL/h).` : `em bolus.`)
           : "";
         const infHtml = route === "EV"
-          ? (infMin > 0 ? `Correr em <strong>${infLabel}</strong> (vazão: <strong>${fmtBr(rateMlh, 1)} mL/h</strong>).` : `Administrar <strong>em bolus</strong>.`)
+          ? (infMin > 0 ? `em <strong>${infLabel}</strong> (<strong>${fmtBr(rateMlh, 1)} mL/h</strong>).` : `<strong>em bolus</strong>.`)
           : "";
 
         if (dosePerTake > 0 && aspireMl > 0) {
           lastPlainPrescription =
-            `${medPrefix}Para ${fmtBr(weight, 1)} kg (dose: ${doseExplain} = ${fmtBr(dosePerTake, dosePerTake < 10 ? 2 : 1)} ${displayUnit}): ` +
-            `${reconstTextPlain}Aspirar ${fmtBr(aspireMl, aspireMl < 1 ? 2 : 1)} mL (${fmtBr(dosePerTake, dosePerTake < 10 ? 2 : 1)} ${displayUnit}) ` +
-            `${dilutionPlain}Administrar via ${route} ${freqText}. ${infPlain}`;
+            `${medPrefix}${reconstTextPlain}Aspirar ${fmtBr(aspireMl, aspireMl < 1 ? 2 : 1)} mL (${fmtBr(dosePerTake, dosePerTake < 10 ? 2 : 1)} ${displayUnit}) ` +
+            `${dilutionPlain}Administrar ${route} ${freqText} ${infPlain}`.trim();
 
           resPrescriptionText.innerHTML =
-            `${escapeHtml(medPrefix)}Para <strong>${fmtBr(weight, 1)} kg</strong> (dose: ${escapeHtml(doseExplain)} = <strong>${fmtBr(dosePerTake, dosePerTake < 10 ? 2 : 1)} ${displayUnit}</strong>): ` +
-            `${reconstTextHtml}Aspirar <strong>${fmtBr(aspireMl, aspireMl < 1 ? 2 : 1)} mL (${fmtBr(dosePerTake, dosePerTake < 10 ? 2 : 1)} ${displayUnit})</strong> ` +
-            `${dilutionHtml}Administrar via <strong>${escapeHtml(route)} ${escapeHtml(freqText)}</strong>. ${infHtml}`;
+            `<strong>${escapeHtml(medPrefix)}</strong>${reconstTextHtml}Aspirar <strong>${fmtBr(aspireMl, aspireMl < 1 ? 2 : 1)} mL (${fmtBr(dosePerTake, dosePerTake < 10 ? 2 : 1)} ${displayUnit})</strong> ` +
+            `${dilutionHtml}Administrar <strong>${escapeHtml(route)} ${escapeHtml(freqText)}</strong> ${infHtml}`;
         } else {
           lastPlainPrescription = "";
-          resPrescriptionText.textContent = "Preencha peso, dose e apresentação para gerar a instrução pronta.";
+          resPrescriptionText.textContent = "Informe o peso e selecione um medicamento cadastrado para gerar a prescrição automática.";
         }
       }
 
@@ -2460,7 +2692,7 @@
         calcWeight, calcDoseValue, calcDoseUnit, calcFreq,
         calcVialMg, calcReconstVol, calcReconstDiluent,
         calcLiqMg, calcLiqMl, calcFinalDilVol, calcFinalDilType,
-        calcMaxConc, calcRoute, calcInfusionTime, calcUseTotalVol
+        calcMaxConc, calcRoute, calcInfusionTime, calcUseTotalVol, calcAutoDilute
       ].forEach((el) => {
         el.addEventListener("input", updateCalculator);
         el.addEventListener("change", updateCalculator);
@@ -2468,6 +2700,8 @@
 
       document.getElementById("btnCalcClear").addEventListener("click", () => {
         calcMedSelect.value = "";
+        calcIndGroup.style.display = "none";
+        calcAutoHint.style.display = "none";
         calcWeight.value = "10";
         calcDoseValue.value = "";
         calcVialMg.value = "";
@@ -2476,6 +2710,7 @@
         calcLiqMl.value = "";
         calcFinalDilVol.value = "";
         calcMaxConc.value = "";
+        calcAutoDilute.checked = true;
         updateCalculator();
       });
 
