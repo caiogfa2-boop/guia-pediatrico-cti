@@ -235,6 +235,55 @@
       margin-bottom: 14px;
     }
 
+    /* Abas principais (Guia / Calculadora) */
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .main-tab-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .main-tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .main-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
     /* Barra de Busca */
     .search-box {
       position: relative;
@@ -385,8 +434,9 @@
     }
 
     .med-presentation {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
+      font-weight: 500;
     }
 
     .cat-badge {
@@ -470,55 +520,6 @@
       transition: transform 0.2s;
     }
 
-    /* Abas principais (Guia / Calculadora) */
-    .main-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      background: var(--surface);
-      padding: 6px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .main-tab-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .main-tab-btn:hover {
-      background: var(--surface-alt);
-      color: var(--primary);
-    }
-
-    .main-tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .view-panel {
-      display: none;
-    }
-
-    .view-panel.active {
-      display: block;
-    }
-
     /* Estilos da Calculadora */
     .calc-layout {
       display: grid;
@@ -528,7 +529,7 @@
 
     @media (min-width: 900px) {
       .calc-layout {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 1.05fr 0.95fr;
         align-items: start;
       }
       .calc-results-sticky {
@@ -557,6 +558,68 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    /* Card de DESTAQUE para Apresentação da Medicação (antes do Resultado) */
+    .calc-presentation-card {
+      background: #e6f2f5;
+      border: 1.5px solid #9ecad6;
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: none;
+    }
+
+    .calc-presentation-card.visible {
+      display: block;
+    }
+
+    .calc-pres-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .calc-pres-main {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .calc-pres-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .calc-pres-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #b6d8e0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .calc-pres-chip.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
     }
 
     .mode-switch {
@@ -601,13 +664,6 @@
       }
     }
 
-    .calc-hero-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
     .calc-metric {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -623,6 +679,15 @@
       border-color: #b6d8e0;
     }
 
+    .calc-metric.highlight {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .calc-metric.highlight .calc-metric-value {
+      color: var(--success);
+    }
+
     .calc-metric-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -632,7 +697,7 @@
     }
 
     .calc-metric-value {
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.2;
@@ -769,10 +834,10 @@
       color: var(--primary);
       border: 1px solid #b6d8e0;
       border-radius: 999px;
-      padding: 3px 10px;
+      padding: 4px 10px;
       font-size: 0.74rem;
       font-weight: 700;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .calc-auto-grid {
@@ -786,15 +851,6 @@
       .calc-auto-grid {
         grid-template-columns: repeat(3, 1fr);
       }
-    }
-
-    .calc-metric.highlight {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-    }
-
-    .calc-metric.highlight .calc-metric-value {
-      color: var(--success);
     }
 
     .detail-block {
@@ -1044,6 +1100,7 @@
       align-items: center;
       margin-bottom: 10px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .section-title {
@@ -1202,7 +1259,7 @@
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="Buscar por medicamento, categoria ou indicação (ex: meningite, ITU, dipirona)..."
+          placeholder="Buscar por medicamento, categoria, apresentação ou indicação..."
           autocomplete="off"
         />
         <button type="button" id="searchClear" class="search-clear" aria-label="Limpar busca">
@@ -1227,7 +1284,7 @@
     <!-- PAINEL 2: CALCULADORA DE DOSE, RECONSTITUIÇÃO E DILUIÇÃO -->
     <div id="panelCalc" class="view-panel" role="tabpanel" aria-labelledby="tabCalc">
       <div class="calc-layout">
-        <!-- Coluna de Entradas -->
+        <!-- Coluna de Entradas + Apresentação em Destaque -->
         <div>
           <!-- Card Principal Simplificado: Apenas Peso e Medicamento -->
           <div class="calc-card">
@@ -1257,8 +1314,20 @@
             </div>
 
             <div id="calcAutoHint" class="auto-summary-pill" style="display:none;">
-              ⚡ Calculado automaticamente pela concentração máxima EV e apresentação cadastrada
+              ⚡ Mínimo seguro automático pela concentração máxima EV cadastrada
             </div>
+          </div>
+
+          <!-- CARD DE ALTO CONTRASTE: APRESENTAÇÃO DA MEDICAÇÃO (SEMPRE ANTES DO RESULTADO) -->
+          <div class="calc-presentation-card" id="calcPresentationCard" role="region" aria-label="Apresentação da medicação selecionada">
+            <div class="calc-pres-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>
+              </svg>
+              Apresentação da Medicação
+            </div>
+            <div class="calc-pres-main" id="calcPresText">—</div>
+            <div class="calc-pres-meta" id="calcPresMeta"></div>
           </div>
 
           <!-- Seção Recolhível Opcional: Ajustar parâmetros manualmente -->
@@ -1349,11 +1418,14 @@
               </div>
 
               <div class="section-divider">
-                <div class="detail-label" style="margin-bottom:8px;">Diluição Final (EV), Via e Infusão</div>
+                <div class="section-title-row" style="margin-bottom:8px;">
+                  <div class="detail-label" style="margin-bottom:0;">Diluição Final (EV), Via e Infusão</div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnRestoreMinSafe">↺ Voltar ao mínimo seguro</button>
+                </div>
                 <div class="form-grid form-grid-3">
                   <div class="form-group">
                     <label for="calcFinalDilVol">Diluente final (mL)</label>
-                    <input type="number" step="any" min="0" id="calcFinalDilVol" class="form-control" value="" placeholder="Auto (conc. máx.)" />
+                    <input type="number" step="any" min="0" id="calcFinalDilVol" class="form-control" value="" placeholder="Auto (mín. seguro)" />
                   </div>
                   <div class="form-group">
                     <label for="calcFinalDilType">Solução final</label>
@@ -1396,11 +1468,11 @@
 
                 <label class="checkbox-inline">
                   <input type="checkbox" id="calcUseTotalVol" checked />
-                  Calcular vazão na bomba (mL/h) considerando volume total (aspirado + diluente)
+                  Calcular vazão (mL/h) pelo volume total (aspirado + diluente)
                 </label>
                 <label class="checkbox-inline" style="margin-left:10px;">
                   <input type="checkbox" id="calcAutoDilute" checked />
-                  Calcular diluente automaticamente pela concentração máxima EV
+                  Usar sempre o volume mínimo seguro pela concentração máxima EV
                 </label>
               </div>
             </div>
@@ -1410,7 +1482,7 @@
         <!-- Coluna de Resultados -->
         <div class="calc-results-sticky">
           <div class="calc-card">
-            <div class="calc-card-title"><span>Resultado Automático em Tempo Real</span></div>
+            <div class="calc-card-title"><span>Resultado em Tempo Real</span></div>
 
             <div class="calc-auto-grid">
               <div class="calc-metric primary">
@@ -1429,14 +1501,14 @@
                 <span class="calc-metric-sub" id="resAspireSub">Exato p/ dose</span>
               </div>
               <div class="calc-metric">
-                <span class="calc-metric-label">4. Diluente auto</span>
+                <span class="calc-metric-label">4. Diluente mín. seguro</span>
                 <span class="calc-metric-value" id="resDiluentAdd">—</span>
-                <span class="calc-metric-sub" id="resMinVolSub">Vol. mín. seguro</span>
+                <span class="calc-metric-sub" id="resMinVolSub">Pela conc. máx. EV</span>
               </div>
               <div class="calc-metric">
-                <span class="calc-metric-label">5. Conc. final</span>
-                <span class="calc-metric-value" id="resFinalConc">—</span>
-                <span class="calc-metric-sub" id="resFinalVol">Vol. total: —</span>
+                <span class="calc-metric-label">5. Vol. final mín. seguro</span>
+                <span class="calc-metric-value" id="resFinalVol">—</span>
+                <span class="calc-metric-sub" id="resFinalConc">Conc. real: —</span>
               </div>
               <div class="calc-metric">
                 <span class="calc-metric-label">6. Vazão (bomba)</span>
@@ -1601,6 +1673,34 @@
                 <label for="calcCfgInfusionMin">Tempo infusão padrão (min)</label>
                 <input type="number" step="1" min="0" id="calcCfgInfusionMin" class="form-control" placeholder="Ex.: 30 ou 60" />
               </div>
+              <div class="form-group">
+                <label for="calcCfgFreq">Frequência padrão (x/dia)</label>
+                <select id="calcCfgFreq" class="form-control">
+                  <option value="1">1x/dia (24/24h)</option>
+                  <option value="2">2x/dia (12/12h)</option>
+                  <option value="3">3x/dia (8/8h)</option>
+                  <option value="4">4x/dia (6/6h)</option>
+                  <option value="6">6x/dia (4/4h)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="calcCfgRoute">Via padrão</label>
+                <select id="calcCfgRoute" class="form-control">
+                  <option value="EV">EV (Venosa)</option>
+                  <option value="VO">VO (Oral)</option>
+                  <option value="IM">IM (Intramuscular)</option>
+                  <option value="SC">SC (Subcutânea)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="calcCfgFinalDilType">Solução final padrão</label>
+                <select id="calcCfgFinalDilType" class="form-control">
+                  <option value="SF 0,9%">SF 0,9%</option>
+                  <option value="SG 5%">SG 5%</option>
+                  <option value="Água Destilada">Água Destilada</option>
+                  <option value="Ringer Lactato">Ringer Lactato</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>
@@ -1644,10 +1744,10 @@
       const CATEGORIES = [
         "Antibióticos",
         "Analgésicos e Antitérmicos",
-        "Sedativos e Analgesia",
+        "Sedativos / Analgesia",
         "Drogas Vasoativas",
         "Corticoides",
-        "Eletrólitos",
+        "Anticonvulsivantes",
         "Outros"
       ];
 
@@ -1655,21 +1755,21 @@
       const CATEGORY_CLASS = {
         "Antibióticos": "cat-antibioticos",
         "Analgésicos e Antitérmicos": "cat-analgesicos",
-        "Sedativos e Analgesia": "cat-sedativos",
+        "Sedativos / Analgesia": "cat-sedativos",
         "Drogas Vasoativas": "cat-vasoativas",
         "Corticoides": "cat-corticoides",
-        "Eletrólitos": "cat-anticonvulsivantes",
+        "Anticonvulsivantes": "cat-anticonvulsivantes",
         "Outros": "cat-outros"
       };
 
-      // Dados iniciais de demonstração (apenas para teste inicial)
+      // Dados iniciais de demonstração (carregados se localStorage estiver vazio)
       const DEFAULT_MEDS = [
         {
           id: "ex-ceftriaxona",
           name: "Ceftriaxona (Exemplo - revisar)",
           category: "Antibióticos",
           presentation: "Frasco-ampola 500 mg e 1 g (pó para solução injetável)",
-          reconstitution: "EV: Reconstituir 1 g em 10 mL de AD (100 mg/mL). Diluir em SF 0,9% ou SG 5% (50 a 100 mL) para infusão em 30 min.\nIM: Reconstituir 1 g em 3,5 mL de lidocaína 1% (uso exclusivo IM profundo).",
+          reconstitution: "EV: Reconstituir 1 g em 10 mL de AD (100 mg/mL). Diluir em SF 0,9% ou SG 5% para infusão em 30 min.\nIM: Reconstituir 1 g em 3,5 mL de lidocaína 1% (uso exclusivo IM profundo).",
           maxConcEV: "40 mg/mL (infusão EV intermitente)",
           doses: {
             vo: "",
@@ -1691,9 +1791,9 @@
             doseVal: 50,
             doseUnit: "mg/kg/dia",
             freq: 2,
-            finalDilVol: 50,
+            finalDilVol: "",
             finalDilType: "SF 0,9%",
-            maxConcEVNum: 40,
+            maxConcEV: 40,
             infusionMin: 30,
             route: "EV"
           }
@@ -1725,9 +1825,9 @@
             doseVal: 50,
             doseUnit: "mg/kg/dia",
             freq: 3,
-            finalDilVol: 0,
+            finalDilVol: "",
             finalDilType: "SF 0,9%",
-            maxConcEVNum: "",
+            maxConcEV: "",
             infusionMin: 0,
             route: "VO"
           }
@@ -1737,8 +1837,8 @@
           name: "Dipirona (Exemplo - revisar)",
           category: "Analgésicos e Antitérmicos",
           presentation: "Ampola 500 mg/mL (2 mL = 1 g); Gotas 500 mg/mL (≈25 mg/gota); Solução oral 50 mg/mL",
-          reconstitution: "EV: Pode ser diluída em SF 0,9% ou SG 5% (ex.: diluir para 50 mg/mL ou volume adequado ao peso) e infundida lentamente em 15–20 min.",
-          maxConcEV: "500 mg/mL (sem diluição apenas se infusão muito lenta; preferir diluir ≤ 100 mg/mL)",
+          reconstitution: "EV: Pode ser diluída em SF 0,9% ou SG 5% (ex.: diluir para ≤ 100 mg/mL ou volume mínimo seguro) e infundida lentamente em 15–20 min.",
+          maxConcEV: "100 mg/mL diluída (evitar bolus rápido)",
           doses: {
             vo: "10 a 20 mg/kg/dose (máx. 1 g/dose) de 6/6h se dor ou febre",
             ev: "10 a 20 mg/kg/dose (máx. 1 g/dose) de 6/6h — infusão lenta",
@@ -1758,9 +1858,9 @@
             doseVal: 15,
             doseUnit: "mg/kg/dose",
             freq: 4,
-            finalDilVol: 20,
+            finalDilVol: "",
             finalDilType: "SF 0,9%",
-            maxConcEVNum: 100,
+            maxConcEV: 100,
             infusionMin: 20,
             route: "EV"
           }
@@ -1953,10 +2053,24 @@
                 </div>
 
                 <div class="med-details">
+                  ${med.presentation ? `
+                    <div class="detail-block" style="border-left: 4px solid var(--primary); background: var(--primary-light);">
+                      <div class="detail-label" style="color: var(--primary);">Apresentação</div>
+                      <div class="detail-text" style="font-weight: 600;">${escapeHtml(med.presentation)}</div>
+                    </div>
+                  ` : ""}
+
                   ${med.reconstitution ? `
                     <div class="detail-block">
                       <div class="detail-label">Reconstituição e Diluição</div>
                       <div class="detail-text">${escapeHtml(med.reconstitution)}</div>
+                    </div>
+                  ` : ""}
+
+                  ${med.maxConcEV ? `
+                    <div class="detail-block" style="background: var(--danger-bg); border-color: var(--danger-border);">
+                      <div class="detail-label" style="color: var(--danger);">Concentração Máxima EV</div>
+                      <div class="detail-text" style="color: var(--danger); font-weight: 700;">${escapeHtml(med.maxConcEV)}</div>
                     </div>
                   ` : ""}
 
@@ -2077,6 +2191,9 @@
         medCategorySelect.value = selectedCategory !== "Todos" ? selectedCategory : CATEGORIES[0];
         document.getElementById("calcCfgMode").value = "reconst";
         document.getElementById("calcCfgDoseUnit").value = "mg/kg/dose";
+        document.getElementById("calcCfgFreq").value = "3";
+        document.getElementById("calcCfgRoute").value = "EV";
+        document.getElementById("calcCfgFinalDilType").value = "SF 0,9%";
         indicationsContainer.innerHTML = "";
         medModal.classList.add("open");
         document.getElementById("medName").focus();
@@ -2105,8 +2222,11 @@
         document.getElementById("calcCfgDiluent").value = c.diluent || "";
         document.getElementById("calcCfgDoseVal").value = c.doseVal != null ? c.doseVal : "";
         document.getElementById("calcCfgDoseUnit").value = c.doseUnit || "mg/kg/dose";
-        document.getElementById("calcCfgMaxConc").value = c.maxConcEVNum != null ? c.maxConcEVNum : "";
+        document.getElementById("calcCfgMaxConc").value = (c.maxConcEV ?? c.maxConcEVNum ?? "") !== "" ? (c.maxConcEV ?? c.maxConcEVNum) : "";
         document.getElementById("calcCfgInfusionMin").value = c.infusionMin != null ? c.infusionMin : "";
+        document.getElementById("calcCfgFreq").value = c.freq != null ? String(c.freq) : "3";
+        document.getElementById("calcCfgRoute").value = c.route || "EV";
+        document.getElementById("calcCfgFinalDilType").value = c.finalDilType || "SF 0,9%";
 
         indicationsContainer.innerHTML = "";
         if (Array.isArray(med.indications)) {
@@ -2142,6 +2262,7 @@
         const oldMed = existingId ? medications.find((m) => m.id === existingId) : null;
         const oldCalc = (oldMed && oldMed.calc) || {};
         const numOrEmpty = (v) => (v === "" ? "" : parseFloat(v));
+        const maxConcVal = numOrEmpty(document.getElementById("calcCfgMaxConc").value);
 
         const payload = {
           id: existingId || generateId(),
@@ -2166,8 +2287,12 @@
             diluent: document.getElementById("calcCfgDiluent").value.trim(),
             doseVal: numOrEmpty(document.getElementById("calcCfgDoseVal").value),
             doseUnit: document.getElementById("calcCfgDoseUnit").value,
-            maxConcEVNum: numOrEmpty(document.getElementById("calcCfgMaxConc").value),
-            infusionMin: numOrEmpty(document.getElementById("calcCfgInfusionMin").value)
+            maxConcEV: maxConcVal,
+            maxConcEVNum: maxConcVal,
+            infusionMin: numOrEmpty(document.getElementById("calcCfgInfusionMin").value),
+            freq: parseInt(document.getElementById("calcCfgFreq").value, 10) || 3,
+            route: document.getElementById("calcCfgRoute").value,
+            finalDilType: document.getElementById("calcCfgFinalDilType").value
           }
         };
 
@@ -2184,7 +2309,10 @@
         saveData();
         closeModal();
         renderMedications();
-        populateCalcSelect();
+        populateCalcSelect(calcMedSelect.value);
+        if (calcMedSelect.value === payload.id) {
+          applyMedToCalculator(payload.id);
+        }
       });
 
       // Exclusão com confirmação
@@ -2205,9 +2333,15 @@
         if (!pendingDeleteId) return;
         medications = medications.filter((m) => m.id !== pendingDeleteId);
         expandedIds.delete(pendingDeleteId);
+        if (calcMedSelect.value === pendingDeleteId) {
+          calcMedSelect.value = "";
+          renderPresentationCard(null);
+        }
         saveData();
         closeConfirmDelete();
         renderMedications();
+        populateCalcSelect(calcMedSelect.value);
+        updateCalculator();
         showToast("Medicamento excluído.");
       });
 
@@ -2250,10 +2384,12 @@
               maxConcEV: m.maxConcEV || "",
               doses: m.doses || { vo: "", ev: "", im: "", sc: "" },
               indications: Array.isArray(m.indications) ? m.indications : [],
-              notes: m.notes || ""
+              notes: m.notes || "",
+              calc: m.calc || {}
             }));
             saveData();
             renderMedications();
+            populateCalcSelect();
             showToast(`Importados ${medications.length} medicamento(s)!`);
           } catch (err) {
             console.error(err);
@@ -2305,6 +2441,11 @@
       const calcIndGroup = document.getElementById("calcIndGroup");
       const calcIndSelect = document.getElementById("calcIndSelect");
       const calcAutoHint = document.getElementById("calcAutoHint");
+
+      const calcPresentationCard = document.getElementById("calcPresentationCard");
+      const calcPresText = document.getElementById("calcPresText");
+      const calcPresMeta = document.getElementById("calcPresMeta");
+
       const calcDoseValue = document.getElementById("calcDoseValue");
       const calcDoseUnit = document.getElementById("calcDoseUnit");
       const calcFreq = document.getElementById("calcFreq");
@@ -2385,15 +2526,71 @@
         }
       }
 
+      // Renderiza o card de destaque com a Apresentação da Medicação (antes do Resultado)
+      function renderPresentationCard(med) {
+        if (!med) {
+          calcPresentationCard.classList.remove("visible");
+          calcPresText.textContent = "—";
+          calcPresMeta.innerHTML = "";
+          return;
+        }
+        calcPresentationCard.classList.add("visible");
+        calcPresText.textContent = med.presentation || "Apresentação não informada no cadastro.";
+
+        const chips = [];
+        const c = med.calc || {};
+        if (c.mode === "reconst" && c.vialMg && c.reconstVol) {
+          const conc = Number(c.vialMg) / Number(c.reconstVol);
+          chips.push(`<span class="calc-pres-chip">Reconst.: ${fmtBr(Number(c.vialMg), 0)} mg em ${fmtBr(Number(c.reconstVol), 1)} mL (${fmtBr(conc, 1)} mg/mL)</span>`);
+        } else if (c.mode === "liquid" && c.vialMg && c.reconstVol) {
+          const conc = Number(c.vialMg) / Number(c.reconstVol);
+          chips.push(`<span class="calc-pres-chip">Solução: ${fmtBr(Number(c.vialMg), 0)} mg / ${fmtBr(Number(c.reconstVol), 1)} mL (${fmtBr(conc, 1)} mg/mL)</span>`);
+        }
+
+        const extractedMax = extractMaxConcEV(med);
+        if (med.maxConcEV) {
+          chips.push(`<span class="calc-pres-chip danger">Máx. EV: ${escapeHtml(med.maxConcEV)}</span>`);
+        } else if (extractedMax > 0) {
+          chips.push(`<span class="calc-pres-chip danger">Máx. EV: ${fmtBr(extractedMax, 2)} mg/mL</span>`);
+        }
+
+        calcPresMeta.innerHTML = chips.join("");
+      }
+
+      // Extrai concentração máxima EV em mg/mL (campo numérico calc.maxConcEV/maxConcEVNum ou texto maxConcEV)
+      function extractMaxConcEV(med) {
+        if (!med) return 0;
+        const c = med.calc || {};
+        const numVal = parseFloat(c.maxConcEV ?? c.maxConcEVNum);
+        if (Number.isFinite(numVal) && numVal > 0) return numVal;
+
+        const txt = String(med.maxConcEV || "");
+        if (!txt) return 0;
+        const matchMg = txt.match(/(\d+(?:[.,]\d+)?)\s*mg\/mL/i);
+        if (matchMg) return parseFloat(matchMg[1].replace(",", "."));
+        const matchMcg = txt.match(/(\d+(?:[.,]\d+)?)\s*mcg\/mL/i);
+        if (matchMcg) return parseFloat(matchMcg[1].replace(",", ".")) / 1000;
+        return 0;
+      }
+
+      // Arredonda para cima em 0,1 mL (ou 0,01 mL se < 1 mL) para nunca ultrapassar a concentração máxima EV
+      function ceilSafeVol(val) {
+        if (val <= 0) return 0;
+        if (val < 1) return Math.ceil((val - 1e-9) * 100) / 100;
+        return Math.ceil((val - 1e-9) * 10) / 10;
+      }
+
       function applyMedToCalculator(id) {
         const med = medications.find((m) => m.id === id);
         if (!med) {
           calcIndGroup.style.display = "none";
           calcAutoHint.style.display = "none";
+          renderPresentationCard(null);
           return;
         }
-        const c = med.calc || {};
+        renderPresentationCard(med);
 
+        const c = med.calc || {};
         setCalcMode(c.mode === "liquid" ? "liquid" : "reconst");
 
         if (c.doseVal !== undefined && c.doseVal !== "") calcDoseValue.value = c.doseVal;
@@ -2415,17 +2612,14 @@
           if (c.reconstVol !== undefined && c.reconstVol !== "") calcLiqMl.value = c.reconstVol;
         }
 
-        // Mantém diluente em modo automático se houver concentração máxima EV
-        calcMaxConc.value = (c.maxConcEVNum !== undefined && c.maxConcEVNum !== "") ? c.maxConcEVNum : "";
+        // Extrai concentração máxima EV (prioriza campo numérico; senão extrai do texto maxConcEV)
+        const extractedMaxConc = extractMaxConcEV(med);
+        calcMaxConc.value = extractedMaxConc > 0 ? extractedMaxConc : "";
         if (c.finalDilType) calcFinalDilType.value = c.finalDilType;
-        if (c.maxConcEVNum > 0) {
-          calcAutoDilute.checked = true;
-          calcFinalDilVol.value = "";
-        } else if (c.finalDilVol !== undefined && c.finalDilVol !== "") {
-          calcFinalDilVol.value = c.finalDilVol;
-        } else {
-          calcFinalDilVol.value = "";
-        }
+
+        // Sempre prioriza o volume mínimo seguro automático baseado na concentração máxima EV
+        calcAutoDilute.checked = true;
+        calcFinalDilVol.value = "";
 
         if (c.route) calcRoute.value = c.route;
         if (c.infusionMin !== undefined && c.infusionMin !== "") {
@@ -2491,6 +2685,9 @@
         if (calcMedSelect.value) {
           applyMedToCalculator(calcMedSelect.value);
         } else {
+          renderPresentationCard(null);
+          calcIndGroup.style.display = "none";
+          calcAutoHint.style.display = "none";
           updateCalculator();
         }
       });
@@ -2501,14 +2698,6 @@
           minimumFractionDigits: decimals === 0 ? 0 : (Math.abs(num % 1) < 0.001 ? 0 : decimals),
           maximumFractionDigits: decimals
         });
-      }
-
-      // Arredonda o volume total para um valor prático de CTI (múltiplo de 5 ou 10 mL)
-      function roundPracticalVol(minVol) {
-        if (minVol <= 0) return 0;
-        if (minVol <= 10) return Math.ceil(minVol);
-        if (minVol <= 50) return Math.ceil(minVol / 5) * 5;
-        return Math.ceil(minVol / 10) * 10;
       }
 
       function updateCalculator() {
@@ -2588,28 +2777,29 @@
         resAspireMl.textContent = aspireMl > 0 ? `${fmtBr(aspireMl, aspireMl < 1 ? 2 : 1)} mL` : "—";
         resAspireSub.textContent = dosePerTake > 0 ? `Equiv. a ${fmtBr(dosePerTake, 1)} ${displayUnit}` : "Exato p/ dose";
 
-        // 4. Diluição automática baseada na Concentração Máxima EV
+        // 4. Diluição mínima segura baseada exatamente na Concentração Máxima EV
         const manualDilInput = calcFinalDilVol.value.trim();
         const useAutoDil = calcAutoDilute.checked && route === "EV" && maxConc > 0 && manualDilInput === "";
         const dilType = calcFinalDilType.value;
 
-        let minTotalVol = 0;
-        let suggestedTotalVol = 0;
+        let minTotalVolExact = 0;
+        let minTotalVolSafe = 0;
         let dilVol = 0;
 
         if (route === "EV" && dosePerTake > 0 && maxConc > 0) {
-          minTotalVol = dosePerTake / maxConc;
-          suggestedTotalVol = roundPracticalVol(Math.max(minTotalVol, aspireMl));
+          minTotalVolExact = dosePerTake / maxConc;
+          minTotalVolSafe = ceilSafeVol(Math.max(minTotalVolExact, aspireMl));
         }
 
         if (useAutoDil && dosePerTake > 0 && aspireMl > 0) {
-          dilVol = Math.max(0, suggestedTotalVol - aspireMl);
-          resDiluentAdd.textContent = dilVol > 0 ? `${fmtBr(dilVol, 1)} mL` : "0 mL (puro)";
-          resMinVolSub.textContent = `Mín. seguro: ${fmtBr(minTotalVol, 1)} mL`;
+          // Sempre usa exatamente o mínimo seguro (sem arredondar para bolsas maiores 50/100 mL)
+          dilVol = Math.max(0, ceilSafeVol(minTotalVolExact - aspireMl));
+          resDiluentAdd.textContent = dilVol > 0 ? `${fmtBr(dilVol, dilVol < 1 ? 2 : 1)} mL` : "0 mL";
+          resMinVolSub.textContent = dilVol > 0 ? `de ${dilType} (mín. seguro)` : "Já ≤ conc. máx.";
         } else {
           dilVol = manualDilInput === "" ? 0 : (parseFloat(manualDilInput) || 0);
-          resDiluentAdd.textContent = dilVol > 0 ? `${fmtBr(dilVol, 1)} mL` : (route === "EV" ? "0 mL (puro)" : "N/A");
-          resMinVolSub.textContent = minTotalVol > 0 ? `Mín. seguro: ${fmtBr(minTotalVol, 1)} mL` : (route === "EV" ? "Manual" : `Via ${route}`);
+          resDiluentAdd.textContent = dilVol > 0 ? `${fmtBr(dilVol, dilVol < 1 ? 2 : 1)} mL` : (route === "EV" ? "0 mL (puro)" : "N/A");
+          resMinVolSub.textContent = minTotalVolExact > 0 ? `Mín. seguro: ${fmtBr(minTotalVolSafe, minTotalVolSafe < 1 ? 2 : 1)} mL` : (route === "EV" ? "Manual" : `Via ${route}`);
         }
 
         const totalVol = aspireMl + dilVol;
@@ -2618,8 +2808,8 @@
         const infMin = parseInt(calcInfusionTime.value, 10) || 0;
         const infLabel = infMin === 0 ? "em bolus" : (infMin >= 60 ? `${fmtBr(infMin / 60, 1)} h` : `${infMin} min`);
 
-        resFinalConc.textContent = finalConcTotal > 0 ? `${fmtBr(finalConcTotal, 2)} ${displayUnit === "UI" ? "UI" : "mg"}/mL` : "—";
-        resFinalVol.textContent = totalVol > 0 ? `Vol. final: ${fmtBr(totalVol, 1)} mL` : "Vol. total: —";
+        resFinalVol.textContent = totalVol > 0 ? `${fmtBr(totalVol, totalVol < 1 ? 2 : 1)} mL` : "—";
+        resFinalConc.textContent = finalConcTotal > 0 ? `Conc. real: ${fmtBr(finalConcTotal, 2)} ${displayUnit === "UI" ? "UI" : "mg"}/mL` : "Conc. real: —";
 
         // 5. Vazão na bomba de infusão (mL/h)
         const volForRate = calcUseTotalVol.checked ? totalVol : (dilVol > 0 ? dilVol : totalVol);
@@ -2642,13 +2832,13 @@
           resConcAlert.innerHTML = `<span>Validação de concentração máxima EV não se aplica à via <strong>${escapeHtml(route)}</strong>.</span>`;
         } else if (maxConc <= 0) {
           resConcAlert.className = "conc-alert neutral";
-          resConcAlert.innerHTML = `<span>Cadastre a concentração máxima EV (mg/mL) no medicamento para ativar a diluição automática segura.</span>`;
+          resConcAlert.innerHTML = `<span>Cadastre a concentração máxima EV (mg/mL) no medicamento para ativar a diluição mínima segura automática.</span>`;
         } else if (finalConcTotal <= maxConc + 0.001) {
           resConcAlert.className = "conc-alert ok";
           resConcAlert.innerHTML = `<span>✅ <strong>CONCENTRAÇÃO SEGURA:</strong> ${fmtBr(finalConcTotal, 2)} mg/mL está dentro do máximo EV (${fmtBr(maxConc, 2)} mg/mL).</span>`;
         } else {
           resConcAlert.className = "conc-alert danger";
-          resConcAlert.innerHTML = `<span>⚠️ <strong>ACIMA DO MÁXIMO EV!</strong> ${fmtBr(finalConcTotal, 2)} mg/mL ultrapassa o limite de ${fmtBr(maxConc, 2)} mg/mL. Aumente o diluente para ≥ ${fmtBr(Math.max(0, minTotalVol - aspireMl), 1)} mL.</span>`;
+          resConcAlert.innerHTML = `<span>⚠️ <strong>ACIMA DO MÁXIMO EV!</strong> ${fmtBr(finalConcTotal, 2)} mg/mL ultrapassa o limite de ${fmtBr(maxConc, 2)} mg/mL. Aumente o diluente para ≥ ${fmtBr(ceilSafeVol(Math.max(0, minTotalVolExact - aspireMl)), 2)} mL.</span>`;
         }
 
         // 7. Texto de prescrição pronto para copiar
@@ -2659,11 +2849,11 @@
         const freqText = freqLabel === "dose única" ? "em dose única" : `de ${freqLabel.replace(" (1x/dia)", "").replace(" (2x/dia)", "").replace(" (3x/dia)", "").replace(" (4x/dia)", "").replace(" (6x/dia)", "")}`;
 
         const dilutionPlain = dilVol > 0
-          ? `e diluir em ${fmtBr(dilVol, 1)} mL de ${dilType} (volume final ${fmtBr(totalVol, 1)} mL; conc. ${fmtBr(finalConcTotal, 2)} mg/mL). `
+          ? `e diluir em ${fmtBr(dilVol, dilVol < 1 ? 2 : 1)} mL de ${dilType} (volume final ${fmtBr(totalVol, totalVol < 1 ? 2 : 1)} mL; conc. ${fmtBr(finalConcTotal, 2)} mg/mL). `
           : `(sem diluição adicional). `;
 
         const dilutionHtml = dilVol > 0
-          ? `e diluir em <strong>${fmtBr(dilVol, 1)} mL de ${escapeHtml(dilType)}</strong> (volume final <strong>${fmtBr(totalVol, 1)} mL</strong>; conc. ${fmtBr(finalConcTotal, 2)} mg/mL). `
+          ? `e diluir em <strong>${fmtBr(dilVol, dilVol < 1 ? 2 : 1)} mL de ${escapeHtml(dilType)}</strong> (volume final <strong>${fmtBr(totalVol, totalVol < 1 ? 2 : 1)} mL</strong>; conc. ${fmtBr(finalConcTotal, 2)} mg/mL). `
           : `(sem diluição adicional). `;
 
         const infPlain = route === "EV"
@@ -2687,6 +2877,14 @@
         }
       }
 
+      // Botão rápido para restaurar o mínimo seguro automático
+      document.getElementById("btnRestoreMinSafe").addEventListener("click", () => {
+        calcFinalDilVol.value = "";
+        calcAutoDilute.checked = true;
+        updateCalculator();
+        showToast("Voltou ao mínimo seguro automático.");
+      });
+
       // Bind de recálculo em tempo real
       [
         calcWeight, calcDoseValue, calcDoseUnit, calcFreq,
@@ -2702,6 +2900,7 @@
         calcMedSelect.value = "";
         calcIndGroup.style.display = "none";
         calcAutoHint.style.display = "none";
+        renderPresentationCard(null);
         calcWeight.value = "10";
         calcDoseValue.value = "";
         calcVialMg.value = "";
