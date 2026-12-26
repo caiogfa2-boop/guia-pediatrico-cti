@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f4c5c" />
+  <link rel="icon" type="image/png" href="livro-guia.png">
+  <link rel="apple-touch-icon" href="livro-guia.png">
   <title>Guia Pediátrico CTI — Consulta Rápida</title>
   <style>
     :root {
@@ -1181,11 +1183,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v20M2 12h20"/>
-          </svg>
-        </div>
+        <img src="livro-guia.png" alt="Logo Guia Pediátrico CTI" style="width: 38px; height: 38px; object-fit: contain; border-radius: 8px; flex-shrink: 0;">
         <div>
           <h1>Guia Pediátrico CTI</h1>
           <div class="brand-sub">
@@ -1198,26 +1196,8 @@
       </div>
 
       <div class="topbar-actions">
-        <button type="button" class="btn btn-ghost-top btn-sm" id="btnExport" title="Baixar backup em JSON">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          Backup / Exportar
-        </button>
-
-        <button type="button" class="btn btn-ghost-top btn-sm" id="btnImport" title="Importar arquivo JSON">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-          </svg>
-          Importar
-        </button>
-        <input type="file" id="fileImport" accept=".json,application/json" style="display:none" />
-
         <button type="button" class="btn btn-primary-top btn-sm" id="btnNewMed">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
-          + Novo Medicamento
+          Novo Medicamento
         </button>
       </div>
     </div>
@@ -1537,8 +1517,7 @@
   </main>
 
   <footer>
-    Guia Pediátrico CTI • Armazenamento 100% local (localStorage) — funciona sem internet.<br />
-    Faça backups periódicos em JSON para salvar no GitHub ou transferir para outro celular.
+    Guia Pediátrico CTI • Armazenamento 100% local (localStorage) — funciona sem internet.
   </footer>
 
   <!-- Modal Cadastro / Edição -->
@@ -2343,62 +2322,6 @@
         populateCalcSelect(calcMedSelect.value);
         updateCalculator();
         showToast("Medicamento excluído.");
-      });
-
-      // Exportar JSON (Backup)
-      document.getElementById("btnExport").addEventListener("click", () => {
-        const dataStr = JSON.stringify(medications, null, 2);
-        const blob = new Blob([dataStr], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        const date = new Date().toISOString().slice(0, 10);
-        a.href = url;
-        a.download = `guia-pediatrico-cti-backup-${date}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast("Backup JSON exportado!");
-      });
-
-      // Importar JSON
-      const fileImport = document.getElementById("fileImport");
-      document.getElementById("btnImport").addEventListener("click", () => fileImport.click());
-
-      fileImport.addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            if (!Array.isArray(parsed)) {
-              throw new Error("Formato inválido");
-            }
-            medications = parsed.map((m) => ({
-              id: m.id || generateId(),
-              name: String(m.name || "Sem nome"),
-              category: CATEGORIES.includes(m.category) ? m.category : "Outros",
-              presentation: m.presentation || "",
-              reconstitution: m.reconstitution || "",
-              maxConcEV: m.maxConcEV || "",
-              doses: m.doses || { vo: "", ev: "", im: "", sc: "" },
-              indications: Array.isArray(m.indications) ? m.indications : [],
-              notes: m.notes || "",
-              calc: m.calc || {}
-            }));
-            saveData();
-            renderMedications();
-            populateCalcSelect();
-            showToast(`Importados ${medications.length} medicamento(s)!`);
-          } catch (err) {
-            console.error(err);
-            showToast("Erro: arquivo JSON inválido.");
-          } finally {
-            fileImport.value = "";
-          }
-        };
-        reader.readAsText(file);
       });
 
       // Busca instantânea
